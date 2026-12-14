@@ -1,6 +1,6 @@
 # M-CSA Enzyme Benchmark
 
-[中文说明](README_zh.md) · [Task catalog](docs/cases.md) · [Scoring criteria](docs/methods.md) · [Input format](docs/inputs.md)
+[Task catalog](docs/cases.md) · [Scoring criteria](docs/methods.md) · [Input format](docs/inputs.md)
 
 This repository provides a mechanism-informed benchmark for evaluating predicted enzyme–reactant complexes. It includes 20 tasks from the Mechanism and Catalytic Site Atlas (M-CSA), a Python evaluator and 400 baseline predictions from AlphaFold 3, Boltz-2, Chai-1 and Protenix.
 
