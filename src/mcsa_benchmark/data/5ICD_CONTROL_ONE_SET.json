@@ -346,7 +346,6 @@
   "mechanism_criteria": {
     "criteria_id": "5ICD_INITIAL_OXIDATION_V1_20261021",
     "retrospective": true,
-    "user_accepted": true,
     "scope": "Initial hydride proximity and acceptor face, Lys contact, named non-water Mg organization",
     "cutoffs": {
       "hydride_distance_A": {
@@ -399,7 +398,7 @@
       "numerical C-H-C transfer angle"
     ],
     "pairing_policy": {
-      "ligands": "Minimum-sum one-to-one nonreactive heavy-centroid distances; excludes hydride C2/C4 only, preserving legacy pairing",
+      "ligands": "Minimum-sum one-to-one nonreactive heavy-centroid distances; excludes hydride C2/C4 only",
       "protein": "NADP non-nicotinamide atoms to non-scored protein residues; 4.5 A residue contact count, bounded nearest distance tiebreak; one-to-one",
       "Mg": "One-to-one distance to mean of local Asp307 CA and opposite Asp283 CA; no scored O distances used",
       "tie_tolerance": 1e-06

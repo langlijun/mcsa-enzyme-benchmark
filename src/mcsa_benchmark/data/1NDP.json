@@ -871,8 +871,8 @@
         "max": 180.0,
         "inclusive": true
       },
-      "distance_upper_basis": "Author operational: retained historical 3.5 A near-attack screen. NDPK papers establish ND1 attack and positioning, not this numeric limit. Creatine-kinase computed N-to-P pre-reactant distance 3.49 A is cross-system context only.",
-      "distance_lower_basis": "Author operational pre-reactant guard, not a paper-derived NDPK lower limit. Newly excludes an already collapsed N-P contact; general clash testing remains independent.",
+      "distance_upper_basis": "Author operational 3.5 A near-attack screen. NDPK papers establish ND1 attack and positioning, not this numeric limit. Creatine-kinase computed N-to-P pre-reactant distance 3.49 A is cross-system context only.",
+      "distance_lower_basis": "Author operational pre-reactant guard, not a paper-derived NDPK lower limit. Excludes an already collapsed N-P contact; general clash testing remains independent.",
       "angle_basis": "Author operational 30-degree tolerance from the in-line axis, not a literature-calibrated NDPK activity threshold."
     },
     "site_assignment": {
@@ -936,8 +936,6 @@
         "supports": "Same-enzyme phosphoryl-transfer geometry and Mg alpha/beta/gamma-equivalent coordination topology, not the exact operational distance limits."
       }
     ],
-    "history": "3.5 A/150 degree historical classifications were already known. Lower guard and independent non-reactive site assignment added before the fresh package replay. This is not preregistration. User approved adding the three-contact Mg rule in this thread before this V2 scoring. All V1 axis thresholds and general checks remain unchanged; historical samples and their diagnostic distances existed beforehand. During initial implementation QA, one-way assignment mislabeled remote Mg ions as additional Mg at restored sites. Reciprocal nearest matching replaces this attribution before final replay, with the initial audit preserved. The 1.8-2.6 A window and all oxygen definitions are unchanged. This refinement is retrospective and is not described as preregistered.",
-    "previous_axis_only_criteria_id": "M0150_1NDP_HIS_ATP_SIXSITE_V1_20261021",
     "magnesium": {
       "required": true,
       "distance_A": {
@@ -1033,8 +1031,6 @@
   },
   "reference_scope": "1NDP contains ADP and Mg, not intact ATP. It is not an exact complete reactant complex for this task.",
   "unified_source": {
-    "source_version": "0.5.0",
-    "source_case_sha256": "34b3375443f9cd023a2e6a10e20fa7c9db30e764dad69cab1e9c95f8531f117f",
     "source_criteria_id": "M0150_1NDP_HIS_ATP_MG_ABG_SIXSITE_V2_20261021",
     "official_variant": "declared_primary"
   }

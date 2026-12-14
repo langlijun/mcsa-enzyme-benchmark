@@ -1,6 +1,6 @@
-data_M0290_1ZIO_full_repaired_shared4_sample_0_predicted_by_protenix
+data_M0290_1ZIO_sample_0_predicted_by_protenix
 #
-_entry.id   M0290_1ZIO_full_repaired_shared4
+_entry.id   M0290_1ZIO
 #
 loop_
 _chem_comp.id 

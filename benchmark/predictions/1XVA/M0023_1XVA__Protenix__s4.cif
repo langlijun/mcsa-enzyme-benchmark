@@ -1,6 +1,6 @@
-data_M0023_1XVA_GNMT_sample_4_predicted_by_protenix
+data_M0023_1XVA_sample_4_predicted_by_protenix
 #
-_entry.id   M0023_1XVA_GNMT
+_entry.id   M0023_1XVA
 #
 loop_
 _chem_comp.id 

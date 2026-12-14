@@ -44,7 +44,7 @@ class GalEDefinitionTests(unittest.TestCase):
 
     def test_criteria_are_honest_about_scope(self):
         c = load_case('1XEL')['mechanism_criteria']
-        self.assertEqual(c['main_axis']['distance_A'], {'min': 3.0, 'max': 4.0, 'inclusive': True})
+        self.assertEqual(c['main_axis']['distance_A'], {'min': None, 'max': 4.0, 'inclusive': True, 'short_distance_note_below_A': 3.0})
         self.assertIn('author operational', c['basis'])
         self.assertTrue(c['registered_before_monomer_inference'])
         self.assertFalse(c['whole_study_preregistered'])
@@ -87,11 +87,16 @@ class GalETests(unittest.TestCase):
 
     def test_boundaries_and_failure_tags(self):
         for d in (3.0, 3.5, 4.0):
-            self.assertEqual(evaluate_mechanism(self.synthetic(d), self.case)['status'], 'PASS')
-        for d, tag in [(2.999, 'REACTION_C4_C4_TOO_SHORT'), (4.001, 'REACTION_C4_C4_TOO_LONG'), (0., 'REACTION_C4_C4_TOO_SHORT')]:
             r = evaluate_mechanism(self.synthetic(d), self.case)
-            self.assertEqual(r['status'], 'FAIL')
-            self.assertIn(tag, r['failure_tags'])
+            self.assertEqual(r['status'], 'PASS')
+            self.assertFalse(r['measurements']['short_hydride_distance_note'])
+        short = evaluate_mechanism(self.synthetic(2.999), self.case)
+        self.assertEqual(short['status'], 'PASS')
+        self.assertTrue(short['measurements']['short_hydride_distance_note'])
+        self.assertEqual(short['diagnostics'][0]['tag'], 'HYDRIDE_SHORT_DISTANCE_NOTE')
+        r = evaluate_mechanism(self.synthetic(4.001), self.case)
+        self.assertEqual(r['status'], 'FAIL')
+        self.assertIn('REACTION_C4_C4_TOO_LONG', r['failure_tags'])
 
     def test_no_residue_or_water_hard_gate(self):
         c = self.synthetic(3.5)

@@ -1,6 +1,6 @@
-data_M0188_1XEL_monomer_20261021_sample_0_predicted_by_protenix
+data_M0188_1XEL_sample_0_predicted_by_protenix
 #
-_entry.id   M0188_1XEL_monomer_20261021
+_entry.id   M0188_1XEL
 #
 loop_
 _chem_comp.id 

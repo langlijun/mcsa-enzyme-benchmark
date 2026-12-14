@@ -1,78 +1,64 @@
-# M-CSA酶复合物Benchmark
+# M-CSA 酶–反应物复合物评测
 
-这是已审20例评价器`0.7.0`的独立代码仓库，不运行AF3等结构预测模型。
+[English](README.md) · [任务目录](docs/cases.md) · [评测判据](docs/methods.md) · [输入格式](docs/inputs.md)
 
-## 公开内容与分层
+本仓库依据催化机制评测酶–反应物复合物的预测结构，提供来自 Mechanism and Catalytic Site Atlas（M-CSA）的 20 项任务、Python 评测程序，以及 AlphaFold 3、Boltz-2、Chai-1 和 Protenix 的 400 份基线预测。
 
-2026-11-10快照提供MIT许可代码、[20例模型中立输入](benchmark/tasks)、
-冻结判据、[任务复杂度分层v1](docs/task_complexity.md)和
-[逐例五样本基线计数](benchmark/baseline_counts.csv)。
-分层为2例Easy、11例Medium、7例Hard，依据任务中声明的位点及化学关系组织要求，
-由作者逐例定义；不是已独立验证的模型预测难度，也不以本批通过率划分。
-MSA、模板及化学状态参考另列。此次不改变评分版本、输入化学状态、判据或结果。
+## 安装
 
-## 两阶段分开
-
-Mechanism检查所选M-CSA步骤的反应原子距离、方向、特定位点及金属组织。
-General独立检查输入立体化学、已有键几何、平面性、非金属短接触及体积重叠等。
-Joint只是同一样本两阶段都通过的交集。
-
-**金属距离下限不计入General。** 已批准的case专属mechanism配位窗口不变；
-1L7N没有Mg距离下限。普通非金属碰撞不能因为机制通过而豁免，只有明确登记的
-case专属规则例外。当前General不是未经修改的PoseBusters，也不计算能量。
-
-## 开始使用
+在仓库根目录下，使用 Python 3.12 运行以下命令。
 
 ```bash
 python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install .
-mcsa-benchmark list-cases
-mcsa-benchmark criteria --case 1L7N
-mcsa-benchmark evaluate prediction.cif --case 1L7N --json result.json
 ```
 
-每个case都要求其声明的组装体、配体数量和化学状态。2GSA必须提供
-`--atom-profile AF3`等已定义profile或完整atom map；1LDM的主任务是四聚体与四套组分。
-不能把不匹配的输入直接作为同一任务计分。
+Windows 下用 `.venv\Scripts\activate` 激活环境。
 
-批量评价：
+## 评测任务
+
+[20 项任务](docs/cases.md)覆盖六大反应类别。每项[任务定义](benchmark/tasks)都规定了相应催化步骤的蛋白装配、反应物组成及份数。程序读取 mmCIF 格式的预测结构。
+
+| 评测项目 | 通过条件 |
+| --- | --- |
+| 机制 | 所有必需位点均满足指定催化步骤的几何判据。 |
+| 物理有效性 | 结构通过立体化学、键几何和空间接触等检查。 |
+| 联合 | 同一份结构同时通过以上两项检查。 |
+
+机制检查和物理有效性检查独立进行。通过检查表示结构满足所列几何条件，不能据此确定酶活性。详见[方法与范围](docs/methods.md)。
+
+## 评测单份结构
+
+以下命令列出任务、查询判据，并用仓库自带的文件完成一次评测。
 
 ```bash
-mcsa-benchmark-panel --manifest panel.json --data-root ./data_private --output ./results/run1
+mcsa-benchmark list-cases
+mcsa-benchmark criteria --case 1L7N
+mcsa-benchmark evaluate benchmark/predictions/1L7N/M0727_1L7N__AF3__s0.cif --case 1L7N --stage all --json results/1L7N.json
 ```
 
-每个case/model的五份样本必须带原生排名。Top1取rank1，不是固定sample0；
-Best5要求至少一份完整样本通过；联合Best5不允许跨样本拼接。
+评测自己的预测结构时，替换文件路径和任务编号。2GSA 需要指定原子命名方式或提供完整原子映射。具体要求见[原子映射说明](docs/inputs.md)和[批量评测说明](docs/reproduction.md)。
 
-## 测试与复现
+## 复现论文补充表 S3
 
-从仓库根目录直接评价仓库内的400份预测，不需要其他数据目录：
+每个模型对每项任务提供五份预测。[样本清单](benchmark/prediction_manifest400.json)记录文件路径、置信度和排名。仓库已包含全部 400 份结构，请使用尚不存在的输出目录运行以下命令。
 
 ```bash
 mcsa-benchmark-panel --manifest benchmark/prediction_manifest400.json --data-root . --output results/benchmark20
 ```
 
-```bash
-python tools/run_tests.py
-python tools/run_tests.py --fixtures /path/to/reviewed-data-archive
-```
+400 份预测中，**176** 份通过机制检查，**162** 份通过物理有效性检查，**90** 份联合通过。可将 `results/benchmark20/` 中的结果与下表核对。
 
-无数据时明确列出跳过的结构测试；提供完整内部归档时要求全部运行且无跳过。
-运行时不读取历史成败表。批量回归工具可将新计算的机制、General和原子映射
-与冻结结果逐项比较，而不只是比较通过数量。
+| 输出文件 | 对照数据 |
+| --- | --- |
+| `summary.json` | [总体通过数](benchmark/baseline_summary.json) |
+| `case_models.json` | [80 个任务与模型组合的通过数](benchmark/baseline_counts.csv) |
 
-## 发布范围
+程序另行汇总 **Top1** 和 **Best of 5**。Top1 取模型置信度排名第一的结构。Best of 5 统计五份候选中是否至少有一份通过对应检查。
 
-本仓库包含代码、标准任务输入、400份预测CIF、原生排名、分层与汇总结果。
-坐标保存在benchmark/predictions，路径及排名保存在benchmark/prediction_manifest400.json，
-所有数据路径均相对于仓库根目录。不包含Excel、文献PDF、个人路径或服务器凭据。
-可选的历史扰动测试夹具与这400份主样本不同，不是运行上述评价命令的依赖。
-原创代码使用MIT许可；第三方资料及AF3派生结果不因此改用MIT，
-详见[许可与数据范围](docs/data_policy.md)和[第三方声明](THIRD_PARTY_NOTICES.md)。
+## 引用与许可
 
-20例判据和文献依据见[case目录](docs/cases.md)，使用说明见[英文README](README.md)，
-方法范围见[Methods](docs/methods.md)，批量格式见[复现说明](docs/reproduction.md)。
-判据属于文献支持的操作性筛查，不等于实验活性阈值；本工作具有回顾性，
-不能表述为预注册或已证实训练集独立。
+配套的 Zenodo 数据集包含 200 例模型输入和 4,000 份预测。这里的 20 项任务使用相同的案例编号和预测文件。详见[数据与引用说明](docs/publication.md)。
 
+原创代码和文档适用 [MIT 许可](LICENSE)。其他材料和 AlphaFold 3 输出的条款见[第三方声明](THIRD_PARTY_NOTICES.md)。

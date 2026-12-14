@@ -1,6 +1,6 @@
-data_M0199_1GSA_assembly_complete_20261009_sample_1_predicted_by_protenix
+data_M0199_1GSA_sample_1_predicted_by_protenix
 #
-_entry.id   M0199_1GSA_assembly_complete_20261009
+_entry.id   M0199_1GSA
 #
 loop_
 _chem_comp.id 

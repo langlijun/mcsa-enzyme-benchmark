@@ -19,8 +19,9 @@ The AF3 entries in `benchmark/baseline_counts.csv` and `baseline_summary.json`
 are analyses derived from AlphaFold 3 predictions. The modifications consist of
 computing the benchmark checks and aggregating five samples per task. They are
 not experimental measurements and are not endorsed by Google or Isomorphic Labs.
-The corresponding AF3 CIFs in `benchmark/predictions/` retain their original
-coordinate-file contents; only their archive locations have been reorganized.
+The AF3 CIFs in `benchmark/predictions/` use standardised data block names
+and entry identifiers. The predicted atomic coordinates and confidence scores
+are unchanged.
 AF3-derived information is provided under and subject to the
 [AlphaFold 3 Output Terms of Use](benchmark/notices/AF3_OUTPUT_TERMS_OF_USE.md),
 not the repository MIT license. Other entries in these mixed-model tables do not

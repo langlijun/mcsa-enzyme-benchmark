@@ -1,75 +1,28 @@
-# Evaluation contract
+# Evaluation criteria
 
-## From mechanism to geometry
-
-For each registered case, the configuration identifies a selected M-CSA event,
-target chemical state, required assembly and components, atom roles, geometric
-checks, evidence and exclusions. The net-reaction family is not itself an
-evaluator. Preparatory events, first half-reactions and later chemical states
-must remain distinguishable.
-
-The runtime reads the supplied structure, verifies the declared input and atom
-correspondence, assigns required sites without optimizing the score, then runs
-the requested stages independently. Equivalent oxygens may be enumerated only
-within the declared chemical group. The same atom tuple must satisfy its joint
-distance and angle constraints. Successful candidates cannot be assembled from
-different sites or structures.
+Each [task](cases.md) defines the enzyme assembly, chemical state, reactant copies, atom roles and catalytic step. The evaluator checks the supplied structure against that definition and assigns the occupied sites before measuring geometry. Equivalent atoms can be interchanged only within the chemical groups defined for the task.
 
 ## Mechanism
 
-Case-specific checks can include reaction distance, an attack angle, a defined
-reaction face, named catalytic-residue contacts or named metal donors. Their
-actual combination, bounds and occupied-site requirements are in the case JSON.
-There is no universal distance cutoff across all families.
+The task specifies which distances, angles, orientations, catalytic contacts and metal coordination distances enter the assessment. A coupled distance and angle must refer to the same atoms. When a task requires several sites, all required sites must satisfy its criteria within one prediction. Additional measurements marked as diagnostic do not determine the pass status.
 
-Water absence does not automatically invalidate every metric: a measurable
-first-half-reaction can be evaluated without claiming a complete water network.
-Likewise, heavy-atom proximity does not certify protonation or a hydrogen path.
-Reactant predictions must not be judged against transition-state bond lengths.
+## Physical validity
 
-## General
+The general stage evaluates the molecular graph, stereochemistry, bond and angle geometry, nonbonded distances, planarity, clashes, volume overlap and protein proximity where applicable. The [shared policy](../src/mcsa_benchmark/data/general_policy.json) defines the numerical limits. The structural checks are adapted for enzyme–reactant complexes and do not include an energy score.
 
-The implemented shared checks include input graph consistency when declared,
-specified stereochemistry, existing bond and 1-3 geometry, internal nonbonded
-distances, planarity, nonmetal intermolecular short contacts, ligand/protein
-volume overlap and proximity. Distance-inferred connectivity is diagnostic,
-not a binary gate. Some cases have explicit SAM, LLP or stereochemical handling.
+A nonmetal intermolecular contact fails at a distance strictly below 0.75 times the sum of the two van der Waals radii. This applies to reacting atoms as well. For 2GSA, the report also identifies contacts involving the reacting pair. Metal coordination is evaluated under the applicable task criteria. General validity has no separate metal-distance lower cutoff.
 
-The fixed shared numerical policy is in `general_policy.json`; selected values
-include 0.75/1.25 bounds factors, 0.75 intermolecular van der Waals ratio, 7.5%
-protein volume overlap and 5 A nearest-protein proximity. These are adapted
-structural checks, not an unmodified external benchmark implementation.
+The case definitions describe additional checks for modified residues and cofactors. For example, 1ET0 includes nonlocal contacts between the covalently linked PLP–Lys residue and the rest of the protein.
 
-Metal distance lower bounds are excluded from general. Existing mechanism metal
-windows remain case specific; they must not be counted a second time as organic
-clashes. 1L7N additionally excludes Mg from general composition handling, as
-documented in its approved contract. Other composition rules are not silently
-relaxed. 2GSA retains its declared forming-pair and prospective 1-3 exclusions;
-its strict unexempted result is diagnostic.
+## Reading the results
 
-## Status and failure semantics
+- `PASS` means all required checks in the stage passed.
+- `FAIL` records an unmet criterion or a composition mismatch.
+- `ERROR` identifies a technical problem that prevented evaluation.
+- `NOT_RUN` means the stage was not requested.
 
-`PASS` means all checks in the declared scope pass. `FAIL` means a criterion or
-declared composition requirement was not met. `ERROR` means the requested stage
-could not be evaluated. `NOT_RUN` means it was not requested. General failure
-does not prevent mechanism measurement, and vice versa when the input remains
-interpretable. A shared parse/mapping error can affect both stages.
+A joint pass requires a mechanism pass and a general pass for the same structure. A prediction can have several failure labels. Count the status once per prediction and use the reported measurements to interpret individual failures.
 
-Failures preserve raw tags and continuous evidence. Count only top-level stage
-failures as sample outcomes; unselected candidate failures are not new sample
-failures. Failure categories are nonexclusive. Aggregation and diagnostic labels
-are not independent physical causes. Stereochemical inversion and failure to
-recover an assignable 3D stereocenter are different descriptions.
+## Scope
 
-## Evidence and limitations
-
-Each case records which statements are supported by literature and which
-numerical tolerances are author operational choices. Exact bounds generally are
-not experimentally calibrated activity limits. The panel and rule revision
-history are retrospective. Preserve continuous measurements, including values
-near a boundary; report sensitivity analyses separately without retuning the
-primary rule to maximize prediction success.
-
-No result proves a full catalytic cycle, enzyme activity, reaction energy or
-training-set independence. No aggregate score replaces the independent stages.
-
+These tasks were developed retrospectively, with existing predictions available for inspection. The definitions identify literature evidence and the numerical tolerances used for evaluation. These tolerances are operational criteria. A passing structure alone cannot establish a protonation state, a transition state, a complete reaction pathway or experimental activity. Training-set independence has not been established.

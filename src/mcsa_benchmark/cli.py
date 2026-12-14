@@ -32,7 +32,7 @@ def main():
         site_map=json.loads(args.site_map.read_text()) if args.site_map else None
     except (OSError,ValueError) as exc:parser.error(str(exc))
     results=[evaluate(p,args.case,args.stage,atom_map,args.atom_profile,site_map) for p in args.cifs]
-    report={'package_version':'0.7.0','evaluations':results,
+    report={'package_version':'0.8.0','evaluations':results,
             'summary':{s:dict(Counter(r[s+'_status'] for r in results)) for s in ['mechanism','general','joint']}}
     if args.json:
         args.json.parent.mkdir(parents=True,exist_ok=True);args.json.write_text(json.dumps(report,ensure_ascii=False,indent=2,allow_nan=False)+'\n')

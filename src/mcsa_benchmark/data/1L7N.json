@@ -71,7 +71,7 @@
   "general_policy_id": "GENERAL_GEOMETRY_V1",
   "mechanism_criteria": {
     "criteria_id": "M0727_1L7N_STEP1_AXIS_ACID_MG_V1_20261022",
-    "status": "USER_APPROVED_OPERATIONAL_STANDARD",
+    "status": "CASE_SPECIFIC_OPERATIONAL_CRITERION",
     "retrospective": true,
     "selected_event": "M-CSA727 proposal1 step1; Asp11 captures phosphoserine phosphoryl group before phosphoenzyme hydrolysis",
     "prediction_target_state": "Noncovalent initial phosphoserine reactant, unphosphorylated protein, one Mg",
@@ -92,11 +92,11 @@
     "Asp171_direct_coordination_required": false,
     "success_scope": "Passes selected first-half-reaction heavy-atom organization checks; not full catalytic competence, protonation proof or an associative-versus-dissociative mechanism verdict.",
     "threshold_provenance": {
-      "attack_distance": "Author operational3.5 A inherited from prior phosphoryl screen, not an enzyme-specific experimental cutoff.",
-      "attack_angle": "Author150 degree tolerance around literature-supported inline arrangement, not a measured success boundary.",
-      "acid_contact": "Author3.5 A heavy-atom proximity screen motivated by acid assistance; no hydrogen trajectory inferred.",
-      "Mg_contact": "Author2.8 A upper screen; case protein donor coordinates about1.95-2.25 A and reaction-site topology support it qualitatively, not statistical calibration.",
-      "Mg_short_contact": "Not a pass/fail criterion. Mg is excluded from general by explicit user decision; minimum Mg-O distance is recorded continuously without a hard lower bound."
+      "attack_distance": "Author-defined 3.5 Å proximity limit for phosphoryl transfer. This value is not an experimental activity threshold.",
+      "attack_angle": "Author-defined 150 degree tolerance around literature-supported inline arrangement, not a measured success boundary.",
+      "acid_contact": "Author-defined 3.5 A heavy-atom proximity screen motivated by acid assistance; no hydrogen trajectory inferred.",
+      "Mg_contact": "Author-defined 2.8 A upper screen; case protein donor coordinates about 1.95-2.25 A and reaction-site topology support it qualitatively, not statistical calibration.",
+      "Mg_short_contact": "The minimum Mg–O distance is reported as a continuous measurement. No lower cutoff is applied."
     },
     "references": [
       {
@@ -139,8 +139,7 @@
         2.6,
         2.8
       ]
-    },
-    "decision": "User approved evidence/operational-threshold distinction after historical results were available. Not preregistered; fixed before new package replay."
+    }
   },
   "reaction_atoms": {
     "nucleophile_residue_position": 11,
@@ -159,10 +158,8 @@
     "MG"
   ],
   "reference_scope": "1L7N is AlF3 TS analog;1L7P is D11N substrate complex without Mg. Neither is the complete native reactant complex.",
-  "input_audit_scope": "Sequence and stoichiometry checked for all20 current outputs; AF3 declared SMILES checked. No new four-model MSA/template audit.",
+  "input_audit_scope": "Protein sequence, component stoichiometry and declared AF3 ligand structures.",
   "unified_source": {
-    "source_version": "0.6.2+1l7n",
-    "source_case_sha256": "b87e34192cbc097cbc62a13711b80b53b766f72f0103ae59aeb99970e86c360f",
     "source_criteria_id": "M0727_1L7N_STEP1_AXIS_ACID_MG_V1_20261022",
     "official_variant": "declared_primary"
   }

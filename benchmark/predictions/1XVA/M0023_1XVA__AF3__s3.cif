@@ -4,9 +4,9 @@
 # out at https://github.com/google-deepmind/alphafold3. You may only use these if
 # received directly from Google. Use is subject to terms of use available at
 # https://github.com/google-deepmind/alphafold3/blob/main/WEIGHTS_TERMS_OF_USE.md.
-data_m0023_1xva_gnmt
+data_m0023_1xva
 #
-_entry.id m0023_1xva_gnmt
+_entry.id m0023_1xva
 #
 loop_
 _atom_type.symbol

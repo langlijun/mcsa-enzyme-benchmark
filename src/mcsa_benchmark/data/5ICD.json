@@ -618,7 +618,6 @@
   "mechanism_criteria": {
     "criteria_id": "5ICD_INITIAL_OXIDATION_V1_20261021",
     "retrospective": true,
-    "user_accepted": true,
     "scope": "Initial hydride proximity and acceptor face, Lys contact, named non-water Mg organization",
     "cutoffs": {
       "hydride_distance_A": {
@@ -671,7 +670,7 @@
       "numerical C-H-C transfer angle"
     ],
     "pairing_policy": {
-      "ligands": "Minimum-sum one-to-one nonreactive heavy-centroid distances; excludes hydride C2/C4 only, preserving legacy pairing",
+      "ligands": "Minimum-sum one-to-one nonreactive heavy-centroid distances; excludes hydride C2/C4 only",
       "protein": "NADP non-nicotinamide atoms to non-scored protein residues; 4.5 A residue contact count, bounded nearest distance tiebreak; one-to-one",
       "Mg": "One-to-one distance to mean of local Asp307 CA and opposite Asp283 CA; no scored O distances used",
       "tie_tolerance": 1e-06
@@ -684,8 +683,6 @@
     "reason": "Formal phosphate labels with equivalent nonbridging O are not carbon stereochemistry failures; preserve all raw center records."
   },
   "unified_source": {
-    "source_version": "0.4.1",
-    "source_case_sha256": "38175daa9b57cbd316bf522f3081c0d33481d681a1016baf2207cadc64bba998",
     "source_criteria_id": "5ICD_INITIAL_OXIDATION_V1_20261021",
     "official_variant": "corrected_stereo_dimer_two_sets"
   }

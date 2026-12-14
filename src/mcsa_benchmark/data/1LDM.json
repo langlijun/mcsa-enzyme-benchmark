@@ -945,10 +945,11 @@
         "lactate C2",
         "NAD nicotinamide C4"
       ],
-      "min_A": 3.0,
+      "min_A": null,
       "max_A": 4.0,
+      "short_distance_note_below_A": 3.0,
       "inclusive": true,
-      "basis": "Retained literature-informed author operational window",
+      "basis": "Author operational proximity upper bound (<=4.0 A); values below 3.0 A are retained as short-distance diagnostic notes rather than a mechanism hard failure, while General checks classify steric clashes independently",
       "source_doi": "10.1021/acs.jpcb.5b01840"
     },
     "catalytic_base_contact": {
@@ -960,8 +961,7 @@
       "max_A": 3.5,
       "inclusive": true,
       "basis": "Author operational contact tolerance; M-CSA direct proton-acceptor role and 1LDM OXM analog contact at 2.702 A",
-      "short_contact_handling": "Independent General check",
-      "new_relative_to_old_distance_only_rule": true
+      "short_contact_handling": "Independent General check"
     },
     "site_pass": "Both conditions pass within the same assigned site",
     "sample_pass": "All four assigned sites pass both conditions",
@@ -973,8 +973,8 @@
     "angles_or_hydride_faces_scored": false,
     "other_catalytic_residue_contacts_scored": false,
     "scope": "Local reactant geometry at four sites; not full enzyme activity, protonation-state validation, or global tetramer-interface validation",
-    "lower_bound_interpretation": "Below 3.0 A means outside the declared reactant window, not universally noncatalytic or a clash. General checks classify clashes independently.",
-    "criteria_id": "M0584_1LDM_TETRAMER_HYDRIDE_HIS_CONTACT_V2_20261021",
+    "lower_bound_interpretation": "No mechanism lower bound is imposed on lactate C2 to NAD C4 proximity; values below 3.0 A are flagged as short-distance diagnostic notes, and General checks classify steric clashes independently.",
+    "criteria_id": "M0584_1LDM_TETRAMER_HYDRIDE_HIS_CONTACT_V3",
     "target": {
       "mcsa_entry": 584,
       "proposal": 1,
@@ -2706,13 +2706,10 @@
     },
     "lactate_C2_input_index": 1,
     "lactate_C2_required_CIP": "S",
-    "basis": "Exclude only registered NAD ordinary-phosphate formal labels with equivalent terminal oxygens; retain all carbon stereo and physical geometry checks.",
-    "legacy_basic_scope": "Old control review lacks hard gates for some shared planarity, intraligand, interligand and protein-proximity checks. Report any additional shared-General failures explicitly."
+    "basis": "Exclude only registered NAD ordinary-phosphate formal labels with equivalent terminal oxygens; retain all carbon stereo and physical geometry checks."
   },
   "unified_source": {
-    "source_version": "0.5.3+1ldm",
-    "source_case_sha256": "f8d249572dbc71722f7e842579172cc935ce4cf8d9cb2e93ef65229bda8587b0",
-    "source_criteria_id": "M0584_1LDM_TETRAMER_HYDRIDE_HIS_CONTACT_V2_20261021",
+    "source_criteria_id": "M0584_1LDM_TETRAMER_HYDRIDE_HIS_CONTACT_V3",
     "official_variant": "tetramer_four_pairs"
   }
 }

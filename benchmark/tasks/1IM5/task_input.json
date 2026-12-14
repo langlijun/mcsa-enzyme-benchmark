@@ -70,5 +70,5 @@
     "protein_ligand_covalent_link_required": false
   },
   "scope": "Model-neutral task input; not a model-native inference file. Chemical roles and formal charges remain encoded in the frozen definition.",
-  "frozen_definition_sha256": "9f9ac9ad9d670f1bd55c8410338a3af6bcc14307d719e9e7027c14a95b25731f"
+  "frozen_definition_sha256": "b08f5203d17d22a5f56bc595f895648c2aa73be8033ad10c9f73f0664e3fc4af"
 }

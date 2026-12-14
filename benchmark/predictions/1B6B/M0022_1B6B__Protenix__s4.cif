@@ -1,6 +1,6 @@
-data_M0022_1B6B_AANAT_sample_4_predicted_by_protenix
+data_M0022_1B6B_sample_4_predicted_by_protenix
 #
-_entry.id   M0022_1B6B_AANAT
+_entry.id   M0022_1B6B
 #
 loop_
 _chem_comp.id 

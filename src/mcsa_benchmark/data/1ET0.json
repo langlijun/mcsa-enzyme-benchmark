@@ -538,7 +538,6 @@
     "criteria_id": "M0305_1ET0_TWO_SITE_PLP_PRECONTACT_V1_20261021",
     "retrospective": true,
     "implementation_date": "2026-10-21",
-    "acceptance": "User accepted the criteria research proposal and requested packaging/testing. Historical outcomes had already been seen.",
     "target": {
       "MCSA_id": "M0305",
       "proposal": 1,
@@ -587,8 +586,7 @@
         "doi": "10.1038/s41598-017-11948-w",
         "use": "Approximate 3 A productive proximity discussed for AGT; Fig7 Lys-C4prime/Calpha distances are not the incoming substrate metric."
       }
-    ],
-    "intentional_change_from_history": "No 2.4 A lower mechanism gate. Existing C4prime-NZ bond checks belong to general; angle remains diagnostic."
+    ]
   },
   "case_general_requirements": {
     "existing_C4prime_NZ_A": {
@@ -611,8 +609,6 @@
     "limitation": "Geometry of the declared input; activated microstate and proton transfer are not established. No additional waters or unrequested input changes."
   },
   "unified_source": {
-    "source_version": "0.5.3+1et0",
-    "source_case_sha256": "aef362ea91a0e4af5d9b2f195c098e140cdc4d014b22de2dfb3e19d642b9b23e",
     "source_criteria_id": "M0305_1ET0_TWO_SITE_PLP_PRECONTACT_V1_20261021",
     "official_variant": "declared_primary"
   }

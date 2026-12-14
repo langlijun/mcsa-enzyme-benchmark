@@ -553,5 +553,5 @@
   },
   "variant": "dimer_two_sets",
   "scope": "Model-neutral task input; not a model-native inference file. Chemical roles and formal charges remain encoded in the frozen definition.",
-  "frozen_definition_sha256": "e6dd74e938f4ddaacfcf523345220dc467949c993b92760f25cde7a0a836cbd8"
+  "frozen_definition_sha256": "02ef4de7241ac6611d6f08c129e5b1e34241b95c20903695aa2f91e5075f6e80"
 }

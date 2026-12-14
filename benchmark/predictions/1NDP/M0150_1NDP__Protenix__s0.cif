@@ -1,6 +1,6 @@
-data_M0150_1NDP_NDPK_hexamer_ATP_Mg_sample_0_predicted_by_protenix
+data_M0150_1NDP_sample_0_predicted_by_protenix
 #
-_entry.id   M0150_1NDP_NDPK_hexamer_ATP_Mg
+_entry.id   M0150_1NDP
 #
 loop_
 _chem_comp.id 

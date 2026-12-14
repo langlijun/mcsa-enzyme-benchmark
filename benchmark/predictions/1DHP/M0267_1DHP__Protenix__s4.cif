@@ -1,6 +1,6 @@
-data_M0267_1DHP_dihydrodipicolinate_synthase_sample_4_predicted_by_protenix
+data_M0267_1DHP_sample_4_predicted_by_protenix
 #
-_entry.id   M0267_1DHP_dihydrodipicolinate_synthase
+_entry.id   M0267_1DHP
 #
 loop_
 _chem_comp.id 

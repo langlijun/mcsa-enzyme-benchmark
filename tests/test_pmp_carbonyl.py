@@ -91,13 +91,26 @@ class Structures(unittest.TestCase):
         changed=evaluate_mechanism(moved,self.case)
         self.assertEqual(baseline['site_assignments'],changed['site_assignments'])
 
-    def test_reactive_exemptions_do_not_include_protein(self):
+    def test_reactive_diagnostics_are_same_site_forming_only_and_do_not_exempt_general(self):
         exemptions=reaction_center_exemptions(self.context,self.case)
-        n=self.context['ligands']['PMP_1'][self.case['reaction_atoms']['PMP_N_index']]
-        c=self.context['ligands']['GSA_1'][self.case['reaction_atoms']['GSA_C_index']]
-        self.assertEqual(exemptions[frozenset([atom_key(n),atom_key(c)])],'FORMING_PAIR')
+        self.assertFalse(self.case['reaction_pair_policy']['exempt_from_general_pass'])
+        self.assertFalse(self.case['reaction_pair_policy']['include_prospective_1_3'])
+        self.assertTrue(self.case['reaction_pair_policy']['same_site_only'])
+        self.assertEqual(len(exemptions), 2)
+        baseline=evaluate_mechanism(self.context,self.case)
+        for st in baseline['sites']:
+            n=self.context['ligands'][st['PMP_copy']][self.case['reaction_atoms']['PMP_N_index']]
+            c=self.context['ligands'][st['GSA_copy']][self.case['reaction_atoms']['GSA_C_index']]
+            o=self.context['ligands'][st['GSA_copy']][self.case['reaction_atoms']['GSA_O_index']]
+            self.assertEqual(exemptions[frozenset([atom_key(n),atom_key(c)])],('FORMING_PAIR', st['site']))
+            self.assertNotIn(frozenset([atom_key(n),atom_key(o)]), exemptions)
+        # Cross-site forming pair must not be included
+        s0, s1 = baseline['sites'][0], baseline['sites'][1]
+        n0=self.context['ligands'][s0['PMP_copy']][self.case['reaction_atoms']['PMP_N_index']]
+        c1=self.context['ligands'][s1['GSA_copy']][self.case['reaction_atoms']['GSA_C_index']]
+        self.assertNotIn(frozenset([atom_key(n0),atom_key(c1)]), exemptions)
         lys=next(a for a in self.context['protein_chains']['A'][266]['atoms'] if a['atom_name']=='NZ')
-        self.assertNotIn(frozenset([atom_key(n),atom_key(lys)]),exemptions)
+        self.assertNotIn(frozenset([atom_key(n0),atom_key(lys)]),exemptions)
 
     def test_both_sites_required_for_sample_pass(self):
         context=copy.deepcopy(self.context)

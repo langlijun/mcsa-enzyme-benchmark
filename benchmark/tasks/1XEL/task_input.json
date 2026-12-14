@@ -358,5 +358,5 @@
   },
   "input_variant": "monomer",
   "scope": "Model-neutral task input; not a model-native inference file. Chemical roles and formal charges remain encoded in the frozen definition.",
-  "frozen_definition_sha256": "0689b8f474faccd32b0e01ae4e48542c1845d0b3d5376374fa9ffc28d226f832"
+  "frozen_definition_sha256": "9b157603161a18d662a736dcfdd24ff1af6f088074a6a6ae201b52679f93a70f"
 }

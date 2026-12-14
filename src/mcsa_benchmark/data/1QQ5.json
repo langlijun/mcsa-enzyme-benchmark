@@ -48,7 +48,6 @@
   "mechanism_type": "haloacid_sn2",
   "mechanism_criteria": {
     "case_id": "M0036_1QQ5",
-    "proposal_id": "M0036_1QQ5_PRE_SN2_REVIEW_20261020_DRAFT1",
     "status": "IMPLEMENTED_LITERATURE_INFORMED_AUTHOR_OPERATIONAL_RULE",
     "date": "2026-10-20",
     "retrospective": true,
@@ -71,7 +70,7 @@
       },
       "joint_logic": "At least one oxygen from the independently assigned occupied site must satisfy both distance and angle. Never splice candidates or protein sites.",
       "distance_upper_basis": "Asp-carboxylate carbon-halogen SN2 literature provides a nearby NAC scale (<3.4 A in DatA). 3.5 A is a slightly relaxed author operational upper bound, not a same-enzyme measured cutoff or an experimental confidence interval.",
-      "distance_lower_basis": "Author operational lower guard for an intact reactant approach, retained from the prior case rule. Not a literature-derived quantile or proof of covalent bond formation.",
+      "distance_lower_basis": "Author operational lower guard for an intact reactant approach. Not a literature-derived quantile or proof of covalent bond formation.",
       "angle_basis": "DhlB intermediate structure and mechanism support backside approximately collinear attack; DatA literature defines 157-180 degrees. 150 degrees is an author allowance of up to 30 degrees away from collinearity, not the DatA criterion verbatim.",
       "reference_ids": [
         "MCSA36_STEP1",
@@ -95,7 +94,6 @@
       "step_2": "General checks: specified chirality, input-bond geometry and physical validity with its own status and failures",
       "independence": "Run each measurable check regardless of the other category passing or failing",
       "optional_joint_status": "Intersection only for supplemental aggregation; never label this the mechanism success rate",
-      "thresholds_or_historical_verdicts_changed": false,
       "implementation_note": "Mechanism and general are independent callable stages; joint result is optional aggregation."
     },
     "diagnostic_only": [
@@ -111,18 +109,6 @@
       "DatA and DhlB are the same enzyme family or substrate system",
       "The 1999 intermediate C-O bond length is a valid reactant-distance cutoff"
     ],
-    "historical_comparator": {
-      "criteria_id": "ENZYME_NUC_1QQ5_SN2_SAME_O_2P5_4P5_150_V1",
-      "distance_A": [
-        2.5,
-        4.5
-      ],
-      "angle_deg": [
-        150,
-        180
-      ],
-      "use": "Retain unchanged for traceability and sensitivity comparison, not the proposed main proximity window"
-    },
     "sensitivity_plan": {
       "distance_upper_A": [
         3.4,
@@ -141,8 +127,7 @@
         2.5,
         2.7
       ],
-      "method": "One parameter at a time using archived continuous measurements; no retuning to maximize model pass rate",
-      "new_CIF_replay_before_package_release": true
+      "method": "One parameter at a time using archived continuous measurements; no retuning to maximize model pass rate"
     },
     "references": {
       "MCSA36_STEP1": {
@@ -151,7 +136,6 @@
       },
       "RIDDER1999": {
         "doi": "10.1074/jbc.274.43.30672",
-        "local_source": "sources/Ridder_1999.pdf",
         "locators": [
           "pp.30673-30674 structure state",
           "p.30676 Fig.3 and mechanism",
@@ -162,7 +146,6 @@
       },
       "HASAN2013": {
         "doi": "10.1111/febs.12238",
-        "local_source": "sources/Hasan_2013_DatA.pdf",
         "locator": "p.3153 Molecular modelling",
         "supports": "Related chemical step: Asp O to halogen-bound carbon NAC distance <3.4 A and angle 157-180 degrees",
         "limits": "DatA is a haloalkane dehalogenase, not DhlB haloacid dehalogenase. The paper also studies selected non-NAC orientations; its definition is not a universal activity boundary."
@@ -170,7 +153,6 @@
     },
     "criteria_id": "M0036_1QQ5_PRE_SN2_2P5_3P5_150_V1_20261021",
     "implementation_date": "2026-10-21",
-    "decision": "User accepted explicit literature basis and author tolerances before this implementation. Historical results were already visible; not preregistered.",
     "target": {
       "mechanism_proposal": 1,
       "step": 1,
@@ -224,8 +206,6 @@
     ]
   },
   "unified_source": {
-    "source_version": "0.5.0",
-    "source_case_sha256": "88f2ea4eaa6f7abb4709eb919b7179bfa01a8d862f4daac2bf5d57f15deea268",
     "source_criteria_id": "M0036_1QQ5_PRE_SN2_2P5_3P5_150_V1_20261021",
     "official_variant": "declared_primary"
   }

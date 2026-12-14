@@ -1,6 +1,6 @@
-data_M0007_5ICD_assembly_complete_20261009_sample_4_predicted_by_protenix
+data_M0007_5ICD_sample_4_predicted_by_protenix
 #
-_entry.id   M0007_5ICD_assembly_complete_20261009
+_entry.id   M0007_5ICD
 #
 loop_
 _chem_comp.id 

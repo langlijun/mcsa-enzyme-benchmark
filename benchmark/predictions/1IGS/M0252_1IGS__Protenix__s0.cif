@@ -1,6 +1,6 @@
-data_M0252_1IGS_indoleglycerol_phosphate_synthase_sample_0_predicted_by_protenix
+data_M0252_1IGS_sample_0_predicted_by_protenix
 #
-_entry.id   M0252_1IGS_indoleglycerol_phosphate_synthase
+_entry.id   M0252_1IGS
 #
 loop_
 _chem_comp.id 

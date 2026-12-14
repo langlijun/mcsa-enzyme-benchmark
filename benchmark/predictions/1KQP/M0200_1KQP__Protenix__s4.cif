@@ -1,6 +1,6 @@
-data_M0200_1KQP_assembly_complete_20261009_sample_4_predicted_by_protenix
+data_M0200_1KQP_sample_4_predicted_by_protenix
 #
-_entry.id   M0200_1KQP_assembly_complete_20261009
+_entry.id   M0200_1KQP
 #
 loop_
 _chem_comp.id 

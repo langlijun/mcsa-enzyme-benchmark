@@ -65,7 +65,7 @@ def evaluate(cif_path,case_id,stage='all',atom_map=None,atom_profile=None,site_m
     result={'case_id':case['case_id'],'variant':case.get('variant','primary'),'structure':str(path),
             'requested_stage':stage,'configuration_sha256':case['configuration_sha256'],'historical_results_used':False,
             'mechanism':{'status':'NOT_RUN'},'general':{'status':'NOT_RUN'},
-            'software':{'package':'mcsa-enzyme-benchmark','version':'0.7.0','python':platform.python_version(),
+            'software':{'package':'mcsa-enzyme-benchmark','version':'0.8.0','python':platform.python_version(),
                         'gemmi':gemmi.__version__,'numpy':numpy.__version__,'rdkit':rdkit.__version__,'scipy':scipy.__version__}}
     if 'input_state_contract' in case:result['input_state_contract']=case['input_state_contract']
     try:
@@ -80,7 +80,7 @@ def evaluate(cif_path,case_id,stage='all',atom_map=None,atom_profile=None,site_m
                     definition['atom_name_templates']=[case['atom_profiles'][profile][definition['copy_group']]]
                 result['atom_profile']=profile
         elif atom_profile is not None:
-            raise InputProblem('ATOM_PROFILE_NOT_APPLICABLE','Use atom_map for this case; a naming profile is only defined for2GSA.')
+            raise InputProblem('ATOM_PROFILE_NOT_APPLICABLE','Use atom_map for this case; a naming profile is only defined for 2GSA.')
         context=read_case(path,case,atom_map)
         result.update(input_status='PASS',atom_mapping=context['atom_mapping'],ignored_water_count=context['ignored_water_count'])
     except (InputProblem,OSError,ValueError,RuntimeError) as exc:
@@ -93,7 +93,7 @@ def evaluate(cif_path,case_id,stage='all',atom_map=None,atom_profile=None,site_m
             try:
                 if site_map is not None:
                     if case['mechanism_type']!='ldh_tetramer':
-                        raise InputProblem('SITE_MAP_NOT_SUPPORTED','Explicit site_map is defined only for1LDM.')
+                        raise InputProblem('SITE_MAP_NOT_SUPPORTED','Explicit site_map is defined only for 1LDM.')
                     context['explicit_site_map']=site_map
                 result['mechanism']=MECHANISMS[case['mechanism_type']](context,case)
                 check_finite_output(result['mechanism']);result['mechanism']['recomputed']=True

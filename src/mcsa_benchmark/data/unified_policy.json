@@ -1,24 +1,7 @@
 {
-  "version": "0.7.0",
+  "version": "0.8.0",
+  "general_policy": "general_policy.json",
   "general_metal_distance_floor": false,
-  "mechanism_thresholds_changed": false,
-  "policy_changes": [
-    {
-      "code": "1GSA",
-      "withdrawn_general_tag": "F05_METAL_COORDINATION_TOO_SHORT",
-      "former_minimum_A": 1.7,
-      "old_policy": {
-        "id": "M0199_MG_O_SHORT_CONTACT_GENERAL_V1",
-        "element": "MG",
-        "donor_element": "O",
-        "minimum_distance_A": 1.7,
-        "failure_tag": "F05_METAL_COORDINATION_TOO_SHORT",
-        "scope": "All observed non-water protein and small-molecule oxygen atoms versus all declared Mg atoms. Dedicated coordination lower bound, not a sum-of-vdW-radii clash test.",
-        "basis": "Existing author operational 1.7 A bound transferred to general unchanged; not experimentally calibrated."
-      },
-      "mechanism_thresholds_changed": false
-    }
-  ],
   "primary_cases": [
     "1B6B",
     "1DHP",

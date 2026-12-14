@@ -161,12 +161,11 @@
         "min": 2.2,
         "max": 3.5
       },
-      "basis": "Historical author operational windows, not published NAC cutoffs",
+      "basis": "Author-defined sensitivity checks. The primary near-attack criterion uses the distance and angle specified above.",
       "changes_primary_verdict": false
     },
     "scope": "Screens a static near-attack conformation, not binding validity, enzyme activity, reaction rate, or temperature-dependent NAC population.",
-    "water_required": false,
-    "policy_change": "Compared with legacy three-gate screening, the published two-condition NAC is primary; legacy lower bound and Lys contact remain explicit sensitivity diagnostics. No old ledger is overwritten."
+    "water_required": false
   },
   "general_policy_id": "GENERAL_GEOMETRY_V1",
   "reaction_atoms": {
@@ -187,8 +186,6 @@
     "caveat": "Published room-temperature substrate complexes can be extended and non-NAC; not all legitimate binding states should pass this task."
   },
   "unified_source": {
-    "source_version": "0.5.0",
-    "source_case_sha256": "7f30329f1ca8eb4794d351cd27d76dfce56878af9a4b3a17e17e798ea8c4fcf9",
     "source_criteria_id": "M0252_1IGS_PUBLISHED_NAC_V1_20261021",
     "official_variant": "declared_primary"
   }

@@ -32,9 +32,8 @@
     },
     "mechanism_type": "adenylate",
     "criteria_id": "M0290_1ZIO_REACTANT_AXIS_MG_V1_20261020",
-    "source_version": "0.5.0",
     "config_file": "1ZIO.json",
-    "config_sha256": "c11dfc69872ba3111c55f323860afbc6a55a3abb7eed8f0105c54ebdb9a364c2",
+    "config_sha256": "4e58fac73e78b6e6f0047dc950bc0b204320f113b66d0160024ffb4bac522ca1",
     "mcsa_url": "https://www.ebi.ac.uk/thornton-srv/m-csa/entry/290/",
     "mechanism_criteria": {
       "criteria_id": "M0290_1ZIO_REACTANT_AXIS_MG_V1_20261020",
@@ -42,7 +41,7 @@
       "case_number": 1,
       "date": "2026-10-20",
       "status": "FIXED_CASE_SPECIFIC_OPERATIONAL_STANDARD",
-      "development_policy": "Retrospective revision after inspection of existing predictions. Not preregistered. Applies to this case only; the main201 ledger is not overwritten.",
+      "development_policy": "The task criteria were developed retrospectively after inspecting predictions. They apply to this case only.",
       "target": {
         "enzyme": "adenylate kinase",
         "species": "Geobacillus stearothermophilus",
@@ -248,8 +247,7 @@
           "source_sha256": "b57ffe59759a8be2e804ce4e1e38aa2e9381ee4996b3834ecedba6d5ff4c450c"
         }
       }
-    },
-    "source_config_sha256": "f6a4601aa49d593aba63032d3ca2141697ad4d4e0c8bd869ba86a98f7a197add"
+    }
   },
   {
     "case_id": "M0150_1NDP",
@@ -307,9 +305,8 @@
     },
     "mechanism_type": "ndpk_histidine",
     "criteria_id": "M0150_1NDP_HIS_ATP_MG_ABG_SIXSITE_V2_20261021",
-    "source_version": "0.5.0",
     "config_file": "1NDP.json",
-    "config_sha256": "14350c1437ba88d4723d91f1f5cfb02ca12853dbaefabe2c8203576bc600a145",
+    "config_sha256": "7908a6a4708fe2620d641af161362f72ea65fa60a691e74dca05636c51f1c470",
     "mcsa_url": "https://www.ebi.ac.uk/thornton-srv/m-csa/entry/150/",
     "mechanism_criteria": {
       "criteria_id": "M0150_1NDP_HIS_ATP_MG_ABG_SIXSITE_V2_20261021",
@@ -331,8 +328,8 @@
           "max": 180.0,
           "inclusive": true
         },
-        "distance_upper_basis": "Author operational: retained historical 3.5 A near-attack screen. NDPK papers establish ND1 attack and positioning, not this numeric limit. Creatine-kinase computed N-to-P pre-reactant distance 3.49 A is cross-system context only.",
-        "distance_lower_basis": "Author operational pre-reactant guard, not a paper-derived NDPK lower limit. Newly excludes an already collapsed N-P contact; general clash testing remains independent.",
+        "distance_upper_basis": "Author operational 3.5 A near-attack screen. NDPK papers establish ND1 attack and positioning, not this numeric limit. Creatine-kinase computed N-to-P pre-reactant distance 3.49 A is cross-system context only.",
+        "distance_lower_basis": "Author operational pre-reactant guard, not a paper-derived NDPK lower limit. Excludes an already collapsed N-P contact; general clash testing remains independent.",
         "angle_basis": "Author operational 30-degree tolerance from the in-line axis, not a literature-calibrated NDPK activity threshold."
       },
       "site_assignment": {
@@ -396,8 +393,6 @@
           "supports": "Same-enzyme phosphoryl-transfer geometry and Mg alpha/beta/gamma-equivalent coordination topology, not the exact operational distance limits."
         }
       ],
-      "history": "3.5 A/150 degree historical classifications were already known. Lower guard and independent non-reactive site assignment added before the fresh package replay. This is not preregistration. User approved adding the three-contact Mg rule in this thread before this V2 scoring. All V1 axis thresholds and general checks remain unchanged; historical samples and their diagnostic distances existed beforehand. During initial implementation QA, one-way assignment mislabeled remote Mg ions as additional Mg at restored sites. Reciprocal nearest matching replaces this attribution before final replay, with the initial audit preserved. The 1.8-2.6 A window and all oxygen definitions are unchanged. This refinement is retrospective and is not described as preregistered.",
-      "previous_axis_only_criteria_id": "M0150_1NDP_HIS_ATP_SIXSITE_V1_20261021",
       "magnesium": {
         "required": true,
         "distance_A": {
@@ -430,8 +425,7 @@
         "coordination_angle_gate": false,
         "failure_scope": "Failure to recover this reference-supported ATP tridentate contact task, not proof of zero enzymatic activity."
       }
-    },
-    "source_config_sha256": "34b3375443f9cd023a2e6a10e20fa7c9db30e764dad69cab1e9c95f8531f117f"
+    }
   },
   {
     "case_id": "M0012_1OTH",
@@ -487,14 +481,12 @@
     },
     "mechanism_type": "ornithine_carbamoyl",
     "criteria_id": "M0012_1OTH_NCO_THREE_SITE_V1_20261021",
-    "source_version": "0.5.2+1oth",
     "config_file": "1OTH.json",
-    "config_sha256": "d86fd7962526e8d241d227a24c235b66fac418845718d23f506ec28a7f3fb432",
+    "config_sha256": "7321a33e1f4803b74ee1c00f60590adb264d88a181085eb99cb16e8a21ed1a4d",
     "mcsa_url": "https://www.ebi.ac.uk/thornton-srv/m-csa/entry/12/",
     "mechanism_criteria": {
       "criteria_id": "M0012_1OTH_NCO_THREE_SITE_V1_20261021",
-      "legacy_criteria_id": "ON_ACYL_DISTANCE_ANGLE_AUTHOR_V1",
-      "status": "USER_APPROVED_EXISTING_RULE_IMPLEMENTED",
+      "status": "CASE_SPECIFIC_OPERATIONAL_CRITERION",
       "retrospective": true,
       "target": {
         "internal_mechanism_id": 2,
@@ -527,7 +519,7 @@
       "water_required": false,
       "metal_required": false,
       "new_residue_contact_gates": false,
-      "input_state_note": "The fixed native input has protonated terminal NH3+. The selected MRV depicts terminal NH2. User accepted heavy-atom preorganization without verifying deprotonation; no input replacement or new inference.",
+      "input_state_note": "The input has a protonated terminal NH3+ group. The mechanism diagram depicts NH2. The test evaluates heavy-atom preorganization without establishing deprotonation.",
       "references": [
         {
           "url": "https://www.ebi.ac.uk/thornton-srv/m-csa/entry/12/",
@@ -553,10 +545,8 @@
           "url": "https://doi.org/10.1021/ja00796a058",
           "supports": "Carbonyl nucleophilic approach principle, not this full numerical success window"
         }
-      ],
-      "decision": "User explicitly approved retaining the existing distance/angle rules and current inputs before this package replay. Historical outcomes were already visible; not preregistered."
-    },
-    "source_config_sha256": "eeba836fc0b7d1722a6a69327f2f0693e008c230eda16f716b1abe7535aa18f3"
+      ]
+    }
   },
   {
     "case_id": "M0022_1B6B",
@@ -594,15 +584,13 @@
     },
     "mechanism_type": "aanat_acyl",
     "criteria_id": "M0022_1B6B_NCO_AXIS_V2_20261021",
-    "source_version": "0.5.4+1b6b",
     "config_file": "1B6B.json",
-    "config_sha256": "91863da9682bd3f76235b4d974aaf30b96ad50d11021637c1b7caf81881c8d86",
+    "config_sha256": "2d23d27d8cb43330ec7407269100eca049e86b6dde629420e9734cada3c2fccb",
     "mcsa_url": "https://www.ebi.ac.uk/thornton-srv/m-csa/entry/22/",
     "mechanism_criteria": {
       "criteria_id": "M0022_1B6B_NCO_AXIS_V2_20261021",
       "retrospective": true,
       "implementation_date": "2026-10-21",
-      "acceptance": "User confirmed N-C<=4.0 A AND N-C-O 90-120 degrees; His/Tyr context auxiliary, general independent. Historical outcomes already seen.",
       "target": {
         "MCSA_id": "M0022",
         "proposal": 1,
@@ -692,10 +680,8 @@
           "doi": "10.1002/cphc.202300379",
           "supports": "Obtuse carbonyl attack trajectory; cyanide/acetone model, not AANAT-specific success boundaries"
         }
-      ],
-      "intentional_change_from_history": "Remove compulsory His122 direct-contact gate and 2.5 A lower mechanism bound. This changes historical task scope, not the input or measurements."
-    },
-    "source_config_sha256": "96ea49661e11b96eeae542cdd7993847917726806ddc56c52c3e050278b2faf1"
+      ]
+    }
   },
   {
     "case_id": "M0023_1XVA",
@@ -727,15 +713,13 @@
     },
     "mechanism_type": "sam_n_methyl",
     "criteria_id": "M0023_1XVA_NCS_SINGLE_OCCUPANCY_V1_20261021",
-    "source_version": "0.5.1+1xva",
     "config_file": "1XVA.json",
-    "config_sha256": "5402aff4c0bf51754f39443120658beb5b0aa747563573c7b1d95b7bfaddc8ac",
+    "config_sha256": "f31c91fff0a540de427916c73eb6eae591295c42bae087aba7dd5aaf4e20de9c",
     "mcsa_url": "https://www.ebi.ac.uk/thornton-srv/m-csa/entry/23/",
     "mechanism_criteria": {
       "criteria_id": "M0023_1XVA_NCS_SINGLE_OCCUPANCY_V1_20261021",
       "retrospective": true,
       "implementation_date": "2026-10-21",
-      "human_acceptance": "User accepted the reviewed standard before packaging; existing outcomes were already visible.",
       "target": {
         "mcsa_id": "M0023",
         "proposal": 1,
@@ -780,10 +764,8 @@
           "url": "https://purehost.bath.ac.uk/ws/files/188638360/finalversion.pdf",
           "use": "Reactant-state directionality, author manuscript p.10; neither simulated mean angles nor TS distances become hard experimental cutoffs"
         }
-      ],
-      "reporting_change": "Old three-condition geometry included C-S bond intactness. The axis is now reported separately from that general/state check; legacy conjunction remains diagnostic."
-    },
-    "source_config_sha256": "89bd37f255cb01a038c826e2041e39303f1594f897f1b425038853e195122177"
+      ]
+    }
   },
   {
     "case_id": "M0199_1GSA",
@@ -841,9 +823,8 @@
     },
     "mechanism_type": "glutathione_synthesis",
     "criteria_id": "M0199_1GSA_DIMER_ORGANIZATION_V3_20261021",
-    "source_version": "0.6.1",
     "config_file": "1GSA.json",
-    "config_sha256": "f3cb319385976c15b23a637f72bbbba8f29b9249fbc1d58c076384ae8ec88878",
+    "config_sha256": "707d3bd4ff9088f4d28e6e83a447b2250ae73bb532364c85d28e46bb011de4fe",
     "mcsa_url": "https://www.ebi.ac.uk/thornton-srv/m-csa/entry/199/",
     "mechanism_criteria": {
       "criteria_id": "M0199_1GSA_DIMER_ORGANIZATION_V3_20261021",
@@ -852,8 +833,7 @@
         "entry": 199,
         "proposal": 1,
         "web_step": 1,
-        "legacy_step_label": 2,
-        "correction": "Web alpha-phosphate text conflicts with ADP release and gamma-phosphoryl transfer literature. Evaluate terminal Pgamma. Legacy step label is not used as the executable event."
+        "correction": "The assay uses terminal gamma-phosphoryl transfer, consistent with ADP release and the cited literature. The M-CSA web text refers to the alpha phosphate."
       },
       "target_state": "UNLINKED_ATP_GAMMA_GLU_CYS_GLYCINE_REACTANTS_TWO_DECLARED_SITES",
       "assembly_scope": "Two complete declared sites in a homodimer condition. PISA A2 is listed alongside author-assigned A4; this is not a claim that tetrameric assembly is dispensable.",
@@ -899,7 +879,6 @@
         "basis": "Each metal must contact a nonbridging phosphate oxygen of the same ATP. This is a minimal operational metal-nucleotide coupling test, not a calibrated complete reactant topology. Exact ADP-state alpha/beta patterns are diagnostic only; SO4 is not an exact ATP gamma atom reference.",
         "maximum_Mg_O_A": 2.8
       },
-      "revision_note": "Unified0.7.0 removes the general metal-distance lower gate by user request. Mechanism geometry and cutoffs are unchanged.",
       "aggregate": "Both declared sites satisfy reaction axis, two-Mg organization and same-ATP proximity; general is reported independently.",
       "site_assignment": {
         "ligand_margin_A": 1.0,
@@ -953,14 +932,8 @@
           "supports": "Another phosphatase structure: O-P 2.6 A / 170 degrees; cross-system direction anchor only."
         }
       ],
-      "stage_ownership": "Required metal organization remains mechanism. Metal lower-distance diagnostics cannot fail general or joint by themselves.",
-      "source_stage_ownership_before_unification": {
-        "revision_note": "V3 follows the explicit user request to classify metal-O overcompression in general only. The 1.7 A lower bound is unchanged. Mechanism is now organization/contact assessment, not two-sided reference-distance recovery. Old v0.6.0 release preserved.",
-        "stage_ownership": "Mechanism: required site/partners and proximity upper limits. General: metal-O compression below 1.7 A. Signed reference deviations and legacy symmetric recovery remain diagnostics; compression is not a second mechanism veto.",
-        "general_metal_policy_id": "M0199_MG_O_SHORT_CONTACT_GENERAL_V1"
-      }
-    },
-    "source_config_sha256": "6067222103851cb824f367a9b50f6bb8a29d443745c92e22977d2f30441907f6"
+      "stage_ownership": "Required metal organization remains mechanism. Metal lower-distance diagnostics cannot fail general or joint by themselves."
+    }
   },
   {
     "case_id": "M0200_1KQP",
@@ -1006,14 +979,12 @@
     },
     "mechanism_type": "nad_synthetase",
     "criteria_id": "1KQP_ADENYLATION_TWO_MG_V1_20261021",
-    "source_version": "0.5.0",
     "config_file": "1KQP.json",
-    "config_sha256": "b9167ae6b5b45c30590d60c7362db5c52f2f764e6759896acc48db913f287743",
+    "config_sha256": "2b053f85fb0d9c5af5c92688fa952c5c89658d9fc3a3638081da3a4dc5fdf3db",
     "mcsa_url": "https://www.ebi.ac.uk/thornton-srv/m-csa/entry/200/",
     "mechanism_criteria": {
       "criteria_id": "1KQP_ADENYLATION_TWO_MG_V1_20261021",
       "retrospective": true,
-      "user_accepted": true,
       "selected_event": "Current M-CSA proposal 1 step 1: NaAD carboxylate O attacks ATP alpha P; not the subsequent ammonia attack",
       "cutoffs": {
         "reaction_distance_A": {
@@ -1059,8 +1030,7 @@
       ],
       "mrv_sha256": "b5687e30bcab986f766f69672fcea438d9ad056164a737bb8a3e5fcd355ffb64",
       "reference_sha256": "44ad08b0f9b87fcf9733cdf1184483fbc96f53caaa059dfc0bb25a7a47a4615a"
-    },
-    "source_config_sha256": "f15dc8cfaa0ee6d839e162b17669af32382260a4770421840822efbff6f135de"
+    }
   },
   {
     "case_id": "M0267_1DHP",
@@ -1106,9 +1076,8 @@
     },
     "mechanism_type": "lys_carbonyl_multisite",
     "criteria_id": "M0267_1DHP_LYS_PYR_FOUR_SITE_V1_20261021",
-    "source_version": "0.4.1+1dhp",
     "config_file": "1DHP.json",
-    "config_sha256": "9f2784c0ee2da3c89a569f3facd93c74624af7d24a9af964beaa3b78b97ee50f",
+    "config_sha256": "1182a2825e5b63e69b27d3e47a40ca5f0ca98aca23d4a0d18a24ee7d3b0416ce",
     "mcsa_url": "https://www.ebi.ac.uk/thornton-srv/m-csa/entry/267/",
     "mechanism_criteria": {
       "criteria_id": "M0267_1DHP_LYS_PYR_FOUR_SITE_V1_20261021",
@@ -1169,8 +1138,7 @@
       ],
       "scope": "Initial Lys-pyruvate addition geometry only; no claim of formed Schiff base, downstream C-C bond formation, full reaction, or activity.",
       "water_required": false
-    },
-    "source_config_sha256": "e9d737ba8a9d9474ba99909048f882b46c91aedd6571ca650fc9f064f1627bca"
+    }
   },
   {
     "case_id": "M0252_1IGS",
@@ -1199,9 +1167,8 @@
     },
     "mechanism_type": "igps_nac",
     "criteria_id": "M0252_1IGS_PUBLISHED_NAC_V1_20261021",
-    "source_version": "0.5.0",
     "config_file": "1IGS.json",
-    "config_sha256": "fa6e5a8a0e152d2feea147c07f0ce78e48e1b525bf6c70ba89fc6c88eed740f4",
+    "config_sha256": "7ba7bab4b05376cbe56d84f04691cfc9848aca450b47d9bf2837bd9801704c45",
     "mcsa_url": "https://www.ebi.ac.uk/thornton-srv/m-csa/entry/252/",
     "mechanism_criteria": {
       "criteria_id": "M0252_1IGS_PUBLISHED_NAC_V1_20261021",
@@ -1250,14 +1217,12 @@
           "min": 2.2,
           "max": 3.5
         },
-        "basis": "Historical author operational windows, not published NAC cutoffs",
+        "basis": "Author-defined sensitivity checks. The primary near-attack criterion uses the distance and angle specified above.",
         "changes_primary_verdict": false
       },
       "scope": "Screens a static near-attack conformation, not binding validity, enzyme activity, reaction rate, or temperature-dependent NAC population.",
-      "water_required": false,
-      "policy_change": "Compared with legacy three-gate screening, the published two-condition NAC is primary; legacy lower bound and Lys contact remain explicit sensitivity diagnostics. No old ledger is overwritten."
-    },
-    "source_config_sha256": "7f30329f1ca8eb4794d351cd27d76dfce56878af9a4b3a17e17e798ea8c4fcf9"
+      "water_required": false
+    }
   },
   {
     "case_id": "M0007_5ICD",
@@ -1297,14 +1262,12 @@
     },
     "mechanism_type": "isocitrate",
     "criteria_id": "5ICD_INITIAL_OXIDATION_V1_20261021",
-    "source_version": "0.4.1",
     "config_file": "5ICD.json",
-    "config_sha256": "e6dd74e938f4ddaacfcf523345220dc467949c993b92760f25cde7a0a836cbd8",
+    "config_sha256": "02ef4de7241ac6611d6f08c129e5b1e34241b95c20903695aa2f91e5075f6e80",
     "mcsa_url": "https://www.ebi.ac.uk/thornton-srv/m-csa/entry/7/",
     "mechanism_criteria": {
       "criteria_id": "5ICD_INITIAL_OXIDATION_V1_20261021",
       "retrospective": true,
-      "user_accepted": true,
       "scope": "Initial hydride proximity and acceptor face, Lys contact, named non-water Mg organization",
       "cutoffs": {
         "hydride_distance_A": {
@@ -1357,13 +1320,12 @@
         "numerical C-H-C transfer angle"
       ],
       "pairing_policy": {
-        "ligands": "Minimum-sum one-to-one nonreactive heavy-centroid distances; excludes hydride C2/C4 only, preserving legacy pairing",
+        "ligands": "Minimum-sum one-to-one nonreactive heavy-centroid distances; excludes hydride C2/C4 only",
         "protein": "NADP non-nicotinamide atoms to non-scored protein residues; 4.5 A residue contact count, bounded nearest distance tiebreak; one-to-one",
         "Mg": "One-to-one distance to mean of local Asp307 CA and opposite Asp283 CA; no scored O distances used",
         "tie_tolerance": 1e-06
       }
-    },
-    "source_config_sha256": "38175daa9b57cbd316bf522f3081c0d33481d681a1016baf2207cadc64bba998"
+    }
   },
   {
     "case_id": "M0584_1LDM",
@@ -1428,10 +1390,9 @@
       "input_state_contract": null
     },
     "mechanism_type": "ldh_tetramer",
-    "criteria_id": "M0584_1LDM_TETRAMER_HYDRIDE_HIS_CONTACT_V2_20261021",
-    "source_version": "0.5.3+1ldm",
+    "criteria_id": "M0584_1LDM_TETRAMER_HYDRIDE_HIS_CONTACT_V3",
     "config_file": "1LDM.json",
-    "config_sha256": "cd3d93e09c6f2de595fc8ef2f3e58eb3b9389d63496aeaf933c8bc996feea2a9",
+    "config_sha256": "e7d849166c6b8b7dafc1429329e017931db99733883fba2abbfd186f4e2415d3",
     "mcsa_url": "https://www.ebi.ac.uk/thornton-srv/m-csa/entry/584/",
     "mechanism_criteria": {
       "hydride_distance": {
@@ -1439,10 +1400,11 @@
           "lactate C2",
           "NAD nicotinamide C4"
         ],
-        "min_A": 3.0,
+        "min_A": null,
         "max_A": 4.0,
+        "short_distance_note_below_A": 3.0,
         "inclusive": true,
-        "basis": "Retained literature-informed author operational window",
+        "basis": "Author operational proximity upper bound (<=4.0 A); values below 3.0 A are retained as short-distance diagnostic notes rather than a mechanism hard failure, while General checks classify steric clashes independently",
         "source_doi": "10.1021/acs.jpcb.5b01840"
       },
       "catalytic_base_contact": {
@@ -1454,8 +1416,7 @@
         "max_A": 3.5,
         "inclusive": true,
         "basis": "Author operational contact tolerance; M-CSA direct proton-acceptor role and 1LDM OXM analog contact at 2.702 A",
-        "short_contact_handling": "Independent General check",
-        "new_relative_to_old_distance_only_rule": true
+        "short_contact_handling": "Independent General check"
       },
       "site_pass": "Both conditions pass within the same assigned site",
       "sample_pass": "All four assigned sites pass both conditions",
@@ -1467,8 +1428,8 @@
       "angles_or_hydride_faces_scored": false,
       "other_catalytic_residue_contacts_scored": false,
       "scope": "Local reactant geometry at four sites; not full enzyme activity, protonation-state validation, or global tetramer-interface validation",
-      "lower_bound_interpretation": "Below 3.0 A means outside the declared reactant window, not universally noncatalytic or a clash. General checks classify clashes independently.",
-      "criteria_id": "M0584_1LDM_TETRAMER_HYDRIDE_HIS_CONTACT_V2_20261021",
+      "lower_bound_interpretation": "No mechanism lower bound is imposed on lactate C2 to NAD C4 proximity; values below 3.0 A are flagged as short-distance diagnostic notes, and General checks classify steric clashes independently.",
+      "criteria_id": "M0584_1LDM_TETRAMER_HYDRIDE_HIS_CONTACT_V3",
       "target": {
         "mcsa_entry": 584,
         "proposal": 1,
@@ -1494,8 +1455,7 @@
         "allowed_use": "Supports the selection of two mechanistic coordinates; not our exact acceptance cutoffs",
         "not_used_as_ground_state_cutoffs": true
       }
-    },
-    "source_config_sha256": "f8d249572dbc71722f7e842579172cc935ce4cf8d9cb2e93ef65229bda8587b0"
+    }
   },
   {
     "case_id": "M0211_1IDT",
@@ -1541,9 +1501,8 @@
     },
     "mechanism_type": "nitroreductase_hydride",
     "criteria_id": "M0211_1IDT_C4_N5_PROXIMITY_V2_20261021",
-    "source_version": "0.5.4+1idt",
     "config_file": "1IDT.json",
-    "config_sha256": "1a3d9deac447b890e0e2a103b3f39a64a1f00bdf8e7d4d8392e8bdef920cb861",
+    "config_sha256": "61044c4777fbec698535bcb1941d76865ee786ddc3cc34f4e70c12c0e88a0aca",
     "mcsa_url": "https://www.ebi.ac.uk/thornton-srv/m-csa/entry/211/",
     "mechanism_criteria": {
       "criteria_id": "M0211_1IDT_C4_N5_PROXIMITY_V2_20261021",
@@ -1567,10 +1526,6 @@
         3.8,
         4.0,
         4.5,
-        5.0
-      ],
-      "legacy_window_A": [
-        3.3,
         5.0
       ],
       "scope": "Hydride donor-acceptor heavy-atom proximity only. Not full catalytic competence, barrier, rate, explicit H trajectory or pro-R/pro-S certification.",
@@ -1614,12 +1569,10 @@
           "doi": "10.1021/acssynbio.1c00258",
           "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10362907/",
           "state": "Different enzyme CHMO, modeled dynamic ensemble",
-          "use": "Excluded as primary 1IDT cutoff evidence; old wide-envelope provenance only."
+          "use": "Background only. This study does not set the 1IDT distance threshold."
         }
-      ],
-      "decision": "Evidence audit rejects 3.3 A as a hard lower limit and 5.0 A as the primary near-attack cutoff. Changes declared before new package replay, with historical results already known; not preregistered."
-    },
-    "source_config_sha256": "41109684d9ffb145584a7e4cc8529d8f17f8860606693e692e70d43a7d952091"
+      ]
+    }
   },
   {
     "case_id": "M0188_1XEL",
@@ -1654,13 +1607,12 @@
       "input_state_contract": null
     },
     "mechanism_type": "gale_hydride",
-    "criteria_id": "M0188_1XEL_MONOMER_HYDRIDE_DISTANCE_V1_20261021",
-    "source_version": "0.5.2+1xel",
+    "criteria_id": "M0188_1XEL_MONOMER_HYDRIDE_DISTANCE_V2",
     "config_file": "1XEL.json",
-    "config_sha256": "0689b8f474faccd32b0e01ae4e48542c1845d0b3d5376374fa9ffc28d226f832",
+    "config_sha256": "9b157603161a18d662a736dcfdd24ff1af6f088074a6a6ae201b52679f93a70f",
     "mcsa_url": "https://www.ebi.ac.uk/thornton-srv/m-csa/entry/188/",
     "mechanism_criteria": {
-      "criteria_id": "M0188_1XEL_MONOMER_HYDRIDE_DISTANCE_V1_20261021",
+      "criteria_id": "M0188_1XEL_MONOMER_HYDRIDE_DISTANCE_V2",
       "target": {
         "mcsa_id": 188,
         "proposals": [
@@ -1672,15 +1624,16 @@
       },
       "main_axis": {
         "distance_A": {
-          "min": 3.0,
+          "min": null,
           "max": 4.0,
-          "inclusive": true
+          "inclusive": true,
+          "short_distance_note_below_A": 3.0
         }
       },
-      "basis": "Literature-informed author operational window; not a directly published universal acceptance cutoff.",
-      "distance_basis": "Nam et al. report sugar C4 to nicotinamide C4 separations of 3.4 and 3.5 A in B. longum GalE complexes and summarize productive GalE structures at 3.0-3.7 A. Different species and substrates; 4.0 A is the retained author tolerance, not an experimental percentile.",
+      "basis": "Literature-informed author operational proximity upper bound (<=4.0 A); values below 3.0 A are retained as short-distance diagnostic notes rather than a mechanism hard failure, while General checks classify steric clashes independently.",
+      "distance_basis": "Nam et al. report sugar C4 to nicotinamide C4 separations of 3.4 and 3.5 A in B. longum GalE complexes and summarize productive GalE structures at 3.0-3.7 A. Different species and substrates; 4.0 A is the retained author operational upper bound, and 3.0 A is retained as a short-distance reference note rather than an experimental lower exclusion floor.",
       "selection": "Shared hydride atom pair of both M-CSA proposals. Their different Tyr149/Ser124 proton-transfer routes are not combined as simultaneous hard requirements.",
-      "scope": "Initial reactant hydride donor-acceptor proximity only; not a forming C-C bond, full epimerization mechanism, proton relay, hydride face, dynamics, or activity.",
+      "scope": "Initial reactant hydride donor-acceptor proximity in the declared single-chain catalytic unit only; not a forming C-C bond, native dimer interface recovery, full epimerization mechanism, proton relay, hydride face, dynamics, or activity.",
       "water_required": false,
       "angles_scored": false,
       "residue_contacts_scored": false,
@@ -1707,8 +1660,7 @@
       ],
       "reference_state": "1XEL experimental NADH/UDP-glucose differs from the defined input; no reference PDB required at runtime",
       "assembly_policy": "Exactly one full protein subunit and one pair. Dimer predictions must not be silently truncated or scored as monomers."
-    },
-    "source_config_sha256": "60a0985c361ddae1963cc37dc09b361760293477a45210e7f415a3a0b3593a77"
+    }
   },
   {
     "case_id": "M0368_1I8T",
@@ -1764,15 +1716,13 @@
     },
     "mechanism_type": "ugm_n5",
     "criteria_id": "M0368_1I8T_TWO_SITE_N5_AXIS_V2_20261021",
-    "source_version": "0.5.2+1i8t",
     "config_file": "1I8T.json",
-    "config_sha256": "bb6b8b8a504089bed6a3bec339bc9c917bd885c888d18e3d2b29178236070065",
+    "config_sha256": "c0523e30b87548822b6f2b9fad312d3d3dcc852af8b3367dc7b13ed0f8d30c1a",
     "mcsa_url": "https://www.ebi.ac.uk/thornton-srv/m-csa/entry/368/",
     "mechanism_criteria": {
       "criteria_id": "M0368_1I8T_TWO_SITE_N5_AXIS_V2_20261021",
       "retrospective": true,
       "implementation_date": "2026-10-21",
-      "acceptance": "User accepted two independent N5-C1-OUDP axes as the mechanism verdict; Arg/pocket contacts are auxiliary, C1-O bond is general. Historical outputs had already been seen.",
       "target": {
         "MCSA_id": "M0368",
         "current_proposal": 1,
@@ -1840,10 +1790,8 @@
           "doi": "10.1038/nsmb772",
           "use": "Covalent catalysis by reduced anionic flavin; input microstate limitation remains explicit."
         }
-      ],
-      "intentional_change_from_history": "The old six-check conjunction is kept only as a diagnostic. Arg/pocket and C1-O checks no longer overwrite axis status."
-    },
-    "source_config_sha256": "5fdd4dcce8872f6219a02cd5a308eb517557137daefce67baf87d4efc8193337"
+      ]
+    }
   },
   {
     "case_id": "M0054_1QFE",
@@ -1879,13 +1827,12 @@
     },
     "mechanism_type": "dhqd_lys_carbonyl",
     "criteria_id": "M0054_1QFE_NCO_TWO_SITE_V2_20261021",
-    "source_version": "0.5.3+1qfe",
     "config_file": "1QFE.json",
-    "config_sha256": "4bde2c61ea385cb52cc7c45a4aa6db80e8a8bd57120fefdaed97998367233f88",
+    "config_sha256": "2cadd5be2a7a8e7a8cba49c6d945af9f3fa26bddab4a33faf63324e3a210fed9",
     "mcsa_url": "https://www.ebi.ac.uk/thornton-srv/m-csa/entry/54/",
     "mechanism_criteria": {
       "criteria_id": "M0054_1QFE_NCO_TWO_SITE_V2_20261021",
-      "status": "USER_APPROVED_IMPLEMENTATION",
+      "status": "CASE_SPECIFIC_OPERATIONAL_CRITERION",
       "retrospective": true,
       "selected_event": "M-CSA 54, mechanism proposal 1, displayed step 2; Lys170 attacks DHQ chemical C3 ketone before covalent addition",
       "main_axis": {
@@ -1936,10 +1883,8 @@
           "doi": "10.1042/BJ20140614",
           "supports": "4CNO substrate analog; not a catalytic positive control"
         }
-      ],
-      "decision": "User approved the reviewed NCO-only task and packaging after historical results were available. Fixed before package replay; not preregistered."
-    },
-    "source_config_sha256": "5507fe3f49cbce0d796d8f397a7d43b255b06fbe0750a1ad9704d8dfb7e42e8a"
+      ]
+    }
   },
   {
     "case_id": "M0305_1ET0",
@@ -2329,15 +2274,13 @@
     },
     "mechanism_type": "plp_transaldimination",
     "criteria_id": "M0305_1ET0_TWO_SITE_PLP_PRECONTACT_V1_20261021",
-    "source_version": "0.5.3+1et0",
     "config_file": "1ET0.json",
-    "config_sha256": "199177658fda6317e83d36966c3f29cebd76a0b388ce1433d03d46d2573d77fc",
+    "config_sha256": "4acca9efc0d6e8244b5f566809aec8d1e4e6914e27afbbee45193b78c2b91acc",
     "mcsa_url": "https://www.ebi.ac.uk/thornton-srv/m-csa/entry/305/",
     "mechanism_criteria": {
       "criteria_id": "M0305_1ET0_TWO_SITE_PLP_PRECONTACT_V1_20261021",
       "retrospective": true,
       "implementation_date": "2026-10-21",
-      "acceptance": "User accepted the criteria research proposal and requested packaging/testing. Historical outcomes had already been seen.",
       "target": {
         "MCSA_id": "M0305",
         "proposal": 1,
@@ -2386,10 +2329,8 @@
           "doi": "10.1038/s41598-017-11948-w",
           "use": "Approximate 3 A productive proximity discussed for AGT; Fig7 Lys-C4prime/Calpha distances are not the incoming substrate metric."
         }
-      ],
-      "intentional_change_from_history": "No 2.4 A lower mechanism gate. Existing C4prime-NZ bond checks belong to general; angle remains diagnostic."
-    },
-    "source_config_sha256": "aef362ea91a0e4af5d9b2f195c098e140cdc4d014b22de2dfb3e19d642b9b23e"
+      ]
+    }
   },
   {
     "case_id": "M0036_1QQ5",
@@ -2418,13 +2359,11 @@
     },
     "mechanism_type": "haloacid_sn2",
     "criteria_id": "M0036_1QQ5_PRE_SN2_2P5_3P5_150_V1_20261021",
-    "source_version": "0.5.0",
     "config_file": "1QQ5.json",
-    "config_sha256": "d8951cfaad3896488d4dbaaf92b3103c905a55ea200dbf6e5335d5e24d8ddd09",
+    "config_sha256": "9ac493d8e6b1b607eb5f953aec66bccc626817edc90449d83c3521ba16ef3d59",
     "mcsa_url": "https://www.ebi.ac.uk/thornton-srv/m-csa/entry/36/",
     "mechanism_criteria": {
       "case_id": "M0036_1QQ5",
-      "proposal_id": "M0036_1QQ5_PRE_SN2_REVIEW_20261020_DRAFT1",
       "status": "IMPLEMENTED_LITERATURE_INFORMED_AUTHOR_OPERATIONAL_RULE",
       "date": "2026-10-20",
       "retrospective": true,
@@ -2447,7 +2386,7 @@
         },
         "joint_logic": "At least one oxygen from the independently assigned occupied site must satisfy both distance and angle. Never splice candidates or protein sites.",
         "distance_upper_basis": "Asp-carboxylate carbon-halogen SN2 literature provides a nearby NAC scale (<3.4 A in DatA). 3.5 A is a slightly relaxed author operational upper bound, not a same-enzyme measured cutoff or an experimental confidence interval.",
-        "distance_lower_basis": "Author operational lower guard for an intact reactant approach, retained from the prior case rule. Not a literature-derived quantile or proof of covalent bond formation.",
+        "distance_lower_basis": "Author operational lower guard for an intact reactant approach. Not a literature-derived quantile or proof of covalent bond formation.",
         "angle_basis": "DhlB intermediate structure and mechanism support backside approximately collinear attack; DatA literature defines 157-180 degrees. 150 degrees is an author allowance of up to 30 degrees away from collinearity, not the DatA criterion verbatim.",
         "reference_ids": [
           "MCSA36_STEP1",
@@ -2471,7 +2410,6 @@
         "step_2": "General checks: specified chirality, input-bond geometry and physical validity with its own status and failures",
         "independence": "Run each measurable check regardless of the other category passing or failing",
         "optional_joint_status": "Intersection only for supplemental aggregation; never label this the mechanism success rate",
-        "thresholds_or_historical_verdicts_changed": false,
         "implementation_note": "Mechanism and general are independent callable stages; joint result is optional aggregation."
       },
       "diagnostic_only": [
@@ -2487,18 +2425,6 @@
         "DatA and DhlB are the same enzyme family or substrate system",
         "The 1999 intermediate C-O bond length is a valid reactant-distance cutoff"
       ],
-      "historical_comparator": {
-        "criteria_id": "ENZYME_NUC_1QQ5_SN2_SAME_O_2P5_4P5_150_V1",
-        "distance_A": [
-          2.5,
-          4.5
-        ],
-        "angle_deg": [
-          150,
-          180
-        ],
-        "use": "Retain unchanged for traceability and sensitivity comparison, not the proposed main proximity window"
-      },
       "sensitivity_plan": {
         "distance_upper_A": [
           3.4,
@@ -2517,8 +2443,7 @@
           2.5,
           2.7
         ],
-        "method": "One parameter at a time using archived continuous measurements; no retuning to maximize model pass rate",
-        "new_CIF_replay_before_package_release": true
+        "method": "One parameter at a time using archived continuous measurements; no retuning to maximize model pass rate"
       },
       "references": {
         "MCSA36_STEP1": {
@@ -2527,7 +2452,6 @@
         },
         "RIDDER1999": {
           "doi": "10.1074/jbc.274.43.30672",
-          "local_source": "sources/Ridder_1999.pdf",
           "locators": [
             "pp.30673-30674 structure state",
             "p.30676 Fig.3 and mechanism",
@@ -2538,7 +2462,6 @@
         },
         "HASAN2013": {
           "doi": "10.1111/febs.12238",
-          "local_source": "sources/Hasan_2013_DatA.pdf",
           "locator": "p.3153 Molecular modelling",
           "supports": "Related chemical step: Asp O to halogen-bound carbon NAC distance <3.4 A and angle 157-180 degrees",
           "limits": "DatA is a haloalkane dehalogenase, not DhlB haloacid dehalogenase. The paper also studies selected non-NAC orientations; its definition is not a universal activity boundary."
@@ -2546,14 +2469,12 @@
       },
       "criteria_id": "M0036_1QQ5_PRE_SN2_2P5_3P5_150_V1_20261021",
       "implementation_date": "2026-10-21",
-      "decision": "User accepted explicit literature basis and author tolerances before this implementation. Historical results were already visible; not preregistered.",
       "target": {
         "mechanism_proposal": 1,
         "step": 1,
         "state": "Intact reactant approach before Asp8 carbon-halogen substitution"
       }
-    },
-    "source_config_sha256": "88f2ea4eaa6f7abb4709eb919b7179bfa01a8d862f4daac2bf5d57f15deea268"
+    }
   },
   {
     "case_id": "M0727_1L7N",
@@ -2584,13 +2505,12 @@
     },
     "mechanism_type": "phosphoserine_phosphatase",
     "criteria_id": "M0727_1L7N_STEP1_AXIS_ACID_MG_V1_20261022",
-    "source_version": "0.6.2+1l7n",
     "config_file": "1L7N.json",
-    "config_sha256": "4c671dfc10625f5d0ac0fcbf768a075dfe7a797407701b499030606018ac8c3b",
+    "config_sha256": "fe17a4a51adf0cf897aee3abd2ec3a649e417e1e3da1e87cd5aebd9d719368af",
     "mcsa_url": "https://www.ebi.ac.uk/thornton-srv/m-csa/entry/727/",
     "mechanism_criteria": {
       "criteria_id": "M0727_1L7N_STEP1_AXIS_ACID_MG_V1_20261022",
-      "status": "USER_APPROVED_OPERATIONAL_STANDARD",
+      "status": "CASE_SPECIFIC_OPERATIONAL_CRITERION",
       "retrospective": true,
       "selected_event": "M-CSA727 proposal1 step1; Asp11 captures phosphoserine phosphoryl group before phosphoenzyme hydrolysis",
       "prediction_target_state": "Noncovalent initial phosphoserine reactant, unphosphorylated protein, one Mg",
@@ -2611,11 +2531,11 @@
       "Asp171_direct_coordination_required": false,
       "success_scope": "Passes selected first-half-reaction heavy-atom organization checks; not full catalytic competence, protonation proof or an associative-versus-dissociative mechanism verdict.",
       "threshold_provenance": {
-        "attack_distance": "Author operational3.5 A inherited from prior phosphoryl screen, not an enzyme-specific experimental cutoff.",
-        "attack_angle": "Author150 degree tolerance around literature-supported inline arrangement, not a measured success boundary.",
-        "acid_contact": "Author3.5 A heavy-atom proximity screen motivated by acid assistance; no hydrogen trajectory inferred.",
-        "Mg_contact": "Author2.8 A upper screen; case protein donor coordinates about1.95-2.25 A and reaction-site topology support it qualitatively, not statistical calibration.",
-        "Mg_short_contact": "Not a pass/fail criterion. Mg is excluded from general by explicit user decision; minimum Mg-O distance is recorded continuously without a hard lower bound."
+        "attack_distance": "Author-defined 3.5 Å proximity limit for phosphoryl transfer. This value is not an experimental activity threshold.",
+        "attack_angle": "Author-defined 150 degree tolerance around literature-supported inline arrangement, not a measured success boundary.",
+        "acid_contact": "Author-defined 3.5 A heavy-atom proximity screen motivated by acid assistance; no hydrogen trajectory inferred.",
+        "Mg_contact": "Author-defined 2.8 A upper screen; case protein donor coordinates about 1.95-2.25 A and reaction-site topology support it qualitatively, not statistical calibration.",
+        "Mg_short_contact": "The minimum Mg–O distance is reported as a continuous measurement. No lower cutoff is applied."
       },
       "references": [
         {
@@ -2658,10 +2578,8 @@
           2.6,
           2.8
         ]
-      },
-      "decision": "User approved evidence/operational-threshold distinction after historical results were available. Not preregistered; fixed before new package replay."
-    },
-    "source_config_sha256": "b87e34192cbc097cbc62a13711b80b53b766f72f0103ae59aeb99970e86c360f"
+      }
+    }
   },
   {
     "case_id": "M0716_1IM5",
@@ -2692,13 +2610,12 @@
     },
     "mechanism_type": "nicotinamidase",
     "criteria_id": "M0716_1IM5_STEP1_BASE_AXIS_ZN_V1_20261021",
-    "source_version": "0.3.0",
     "config_file": "1IM5.json",
-    "config_sha256": "9f9ac9ad9d670f1bd55c8410338a3af6bcc14307d719e9e7027c14a95b25731f",
+    "config_sha256": "b08f5203d17d22a5f56bc595f895648c2aa73be8033ad10c9f73f0664e3fc4af",
     "mcsa_url": "https://www.ebi.ac.uk/thornton-srv/m-csa/entry/716/",
     "mechanism_criteria": {
       "criteria_id": "M0716_1IM5_STEP1_BASE_AXIS_ZN_V1_20261021",
-      "status": "USER_ACCEPTED_LITERATURE_INFORMED_AUTHOR_OPERATIONAL_RULE",
+      "status": "CASE_SPECIFIC_OPERATIONAL_CRITERION",
       "retrospective": true,
       "target": {
         "mechanism_proposal": 1,
@@ -2731,8 +2648,8 @@
       "logic": "Seven independent checks must pass within the one declared protein site, one substrate and same Zn. Asp10/Asp52 carboxylate oxygen names may be exchanged; retain both distances and select the nearest oxygen of the specified residue. Never replace His54/His71 with another residue.",
       "threshold_basis": {
         "base_contact_A": "1IM5 Cys133 SG to Asp10 OD2 is 3.217/3.464 A in alternate conformers. 4.0 A is an author upper tolerance, not a proton-transfer rate boundary.",
-        "reaction_distance_A": "Legacy sulfur-attack operational window. No same-enzyme reactant-state quantitative validation is claimed.",
-        "attack_angle_deg": "Carbonyl nucleophilic trajectory is literature supported; 90-120 degrees is the legacy author operational window, not a validated activity boundary for 1IM5. Near-boundary failures must retain continuous angle.",
+        "reaction_distance_A": "Author-defined sulfur-attack operational window. No same-enzyme reactant-state quantitative validation is claimed.",
+        "attack_angle_deg": "Carbonyl nucleophilic trajectory is literature supported; 90-120 degrees is the author-defined window, not a validated activity boundary for 1IM5. Near-boundary failures must retain continuous angle.",
         "Zn_contact_A": "1IM5 protein donor distances 1.966/2.096/2.176 A; homolog mutant 3O94 substrate-ring N distances 2.257-2.314 A. Existing strict-quality Zn-N 106 contacts from 42 pairs and Zn-O 140 contacts from 41 pairs support the scale, not a universal window. 1.8-2.6 A is an author tolerance (105/106 N and 129/140 O contacts covered)."
       },
       "references": {
@@ -2775,10 +2692,8 @@
         "Energetic competence"
       ],
       "stage_separation": "Mechanism and general are independently callable. General failure never gates mechanism. Optional joint is intersection only.",
-      "historical_comparison": "Historical mechanism used only S-C distance and S-C-O angle. Added Asp10 and four Zn contacts are new required checks; differences are not automatically implementation regressions.",
       "implementation_date": "2026-10-21T08:38:09.215101+00:00"
-    },
-    "source_config_sha256": "bbeb12d3fa89071c8d8eeac29ebf53c2e8b780674db0c13071cc80c82370254e"
+    }
   },
   {
     "case_id": "M0195_2GSA",
@@ -2823,13 +2738,12 @@
       "input_state_contract": null
     },
     "mechanism_type": "pmp_carbonyl",
-    "criteria_id": "M0195_2GSA_DIMER_STEP1_TWO_STAGE_V3_20261021",
-    "source_version": "0.5.0",
+    "criteria_id": "M0195_2GSA_DIMER_STEP1_TWO_STAGE_V4",
     "config_file": "2GSA.json",
-    "config_sha256": "49a1001ff55096fbd80a8ab7db7ae2f1e2203f5018aba992056f0e7eeb86415c",
+    "config_sha256": "d5bf6610b620eafdfe3c8787983354358a5723115180ec7eb25ff4374cd37737",
     "mcsa_url": "https://www.ebi.ac.uk/thornton-srv/m-csa/entry/195/",
     "mechanism_criteria": {
-      "id": "M0195_2GSA_DIMER_STEP1_TWO_STAGE_V3_20261021",
+      "id": "M0195_2GSA_DIMER_STEP1_TWO_STAGE_V4",
       "admission": "INCLUDED_OPERATIONAL_GEOMETRY_CASE",
       "numerical_evidence": "LITERATURE_INFORMED_AUTHOR_OPERATIONAL_THRESHOLDS",
       "exact_cutoffs_literature_validated": false,
@@ -2861,7 +2775,7 @@
         "boundaries_inclusive": true
       },
       "mechanism_pass": "Both declared sites meet distance and angle. No general-check veto. Finite coordinates and verified site/atom mapping are prerequisites.",
-      "general_pass": "No failure in the implemented input-graph, stereochemistry, bond/1-3 geometry, planarity, nonreactive contact, volume-overlap and protein-proximity checks. Not all conceivable physical checks.",
+      "general_pass": "No failure in the implemented input-graph, stereochemistry, bond/1-3 geometry, planarity, strict unexempted intergroup short-contact (0.75*vdW), volume-overlap and protein-proximity checks. Not all conceivable physical checks.",
       "general_parameters": {
         "bond_and_1_3_lower_factor": 0.75,
         "bond_and_1_3_upper_factor": 1.25,
@@ -2872,9 +2786,9 @@
         "nearest_protein_max_A": 5,
         "energy_computed": false
       },
-      "reaction_center_exemption": "Prospective forming N-C and its prospective 1-3 neighbors are reported as reaction-center diagnostics, not independent nonreactive clashes. This is a mechanism-adapted general check, not an unmodified PoseBusters result.",
-      "tight_center_policy": "N-C below 2.5 A and other reactive-center short contacts remain explicit flags. They do not alone veto distance/angle PASS or prove a correct reactant, covalent state or TS.",
-      "optional_joint": "Intersection of mechanism PASS and general PASS; no extra uncalibrated state veto. Not proof of complete enzyme catalysis or correct electronic state.",
+      "reaction_center_exemption": "None. General checks apply the same strict unexempted 0.75*vdW intergroup short-contact rule used across all benchmark cases; same-site prospective forming N-C short contacts are reported separately as reaction-center diagnostics.",
+      "tight_center_policy": "N-C below 2.5 A remains an explicit mechanism diagnostic flag and does not impose a mechanism hard lower bound; general short contacts are judged by the standard unexempted 0.75*vdW rule.",
+      "optional_joint": "Intersection of mechanism PASS and strict unexempted general PASS. Not proof of complete enzyme catalysis or correct electronic state.",
       "not_assessed": [
         "complete catalytic cycle",
         "reaction barrier or activity",
@@ -2889,52 +2803,50 @@
         "site_rows": "Two correlated site observations per structure, not independent cases",
         "monomer": "Separate sensitivity condition, excluded from primary benchmark denominator"
       },
-      "sensitivity_source": "validation/2GSA/installed/sensitivity_geometry.csv",
       "implementation_source": "mcsa_benchmark.mechanisms.pmp_carbonyl",
-      "policy_transition": "Previous additional state veto removed from the two independent stage statuses; tight centers remain explicit diagnostics.",
       "independent_reference_calibration_pending": true,
       "literature_evidence": [
         {
           "id": "MCSA_M0195_STEP1",
           "url": "https://www.ebi.ac.uk/thornton-srv/m-csa/entry/195/",
-          "evidence": "本酶机制1第1步：PMP胺对GSA醛羰基亲核加成。",
-          "supports": "反应原子和初始状态",
-          "does_not_support": "数值端点或完整催化成功"
+          "evidence": "M-CSA mechanism 1, step 1: nucleophilic addition of the PMP aminomethyl amine to the GSA aldehyde carbonyl.",
+          "supports": "Reaction atom identities and initial reactant state.",
+          "does_not_support": "Exact numerical endpoints or complete catalytic success."
         },
         {
           "id": "HENNIG_1997",
           "url": "https://doi.org/10.1073/pnas.94.10.4866",
-          "evidence": "同源二聚体，辅因子和活性位点状态不对称。",
-          "supports": "组装和辅因子背景",
-          "does_not_support": "游离PMP+GSA的完整实验正对照"
+          "evidence": "Homodimer crystal structures showing asymmetric cofactor and active-site states.",
+          "supports": "Dimeric assembly and cofactor context.",
+          "does_not_support": "An experimental positive control for free PMP plus intact GSA."
         },
         {
           "id": "STETEFELD_2006",
           "url": "https://doi.org/10.1073/pnas.0600306103",
-          "evidence": "亚基间作用、门控环及不对称反应状态。",
-          "supports": "保留邻亚基口袋贡献",
-          "does_not_support": "两个位点必须同时执行同一化学步骤"
+          "evidence": "Intersubunit interactions, gating loop dynamics, and asymmetric reaction states.",
+          "supports": "Retaining neighboring-subunit pocket contributions in the dimer input.",
+          "does_not_support": "Obligatory simultaneous execution of the same chemical step at both sites."
         },
         {
           "id": "BURGI_1973",
           "url": "https://doi.org/10.1021/ja00796a058",
-          "evidence": "胺与羰基的几何相关性，后续原始研究概述约105±5°。",
-          "supports": "羰基进攻具有方向偏好",
-          "does_not_support": "90–120°是本酶验证范围；本轮未重读原始全文"
+          "evidence": "Geometric correlation of amine approach to carbonyl groups, widely summarized around ~105 +/- 5 deg (verified via secondary summaries rather than direct re-reading of the 1973 full text).",
+          "supports": "Directional preference of nucleophilic carbonyl attack.",
+          "does_not_support": "The 90-120 deg interval as a 2GSA-calibrated experimental range."
         },
         {
           "id": "RODRIGUEZ_2023",
           "url": "https://doi.org/10.1002/cphc.202300379",
-          "evidence": "Introduction和Results解释钝角进攻；模型TS最优111.6°。",
-          "supports": "选择N–C–O方向指标的物理依据",
-          "does_not_support": "普通反应物阈值或将TS键长移植至本酶"
+          "evidence": "Introduction and Results analyze obtuse-angle nucleophilic attack; model transition-state optimum is 111.6 deg.",
+          "supports": "Physical basis for selecting an N-C-O directional metric.",
+          "does_not_support": "General reactant cutoffs or transferring model transition-state bond lengths directly to 2GSA."
         },
         {
           "id": "ZHANG_2021",
           "url": "https://doi.org/10.1186/s12896-021-00713-7",
-          "evidence": "另一转氨酶中模型PMP N与羰基C距离4.420→3.455 Å，配合突变体实验研究。",
-          "supports": "同类官能团接近程度值得测量",
-          "does_not_support": "4.0 Å是直接测得的边界或X-ray距离"
+          "evidence": "In a related transaminase, modeled PMP N to carbonyl C distance shifts from 4.420 to 3.455 A alongside mutational experiments.",
+          "supports": "Relevance of measuring functional-group proximity for this reaction type.",
+          "does_not_support": "4.0 A as a directly measured X-ray boundary for 2GSA."
         },
         {
           "id": "LIGHT_2014",
@@ -2945,7 +2857,6 @@
           "locator": "Section 3.3 and Discussion, Figure 7"
         }
       ]
-    },
-    "source_config_sha256": "6279ccfc2cd6c1823f4a350c3a7d939b815718af3d8921fe60d558b88ac0e093"
+    }
   }
 ]

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "mcsa-enzyme-benchmark"
-version = "0.7.0"
+version = "0.8.0"
 description = "Independent mechanism and general geometry evaluation of enzyme complexes"
 readme = "README.md"
 license = {file = "LICENSE"}

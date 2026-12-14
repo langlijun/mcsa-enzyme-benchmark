@@ -1,6 +1,6 @@
-data_M0584_1LDM_assembly_complete_20261009_sample_0_predicted_by_protenix
+data_M0584_1LDM_sample_0_predicted_by_protenix
 #
-_entry.id   M0584_1LDM_assembly_complete_20261009
+_entry.id   M0584_1LDM
 #
 loop_
 _chem_comp.id 

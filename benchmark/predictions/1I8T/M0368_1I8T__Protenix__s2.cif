@@ -1,6 +1,6 @@
-data_M0368_1I8T_UGM_reducedFAD_UDP_Galp_sample_2_predicted_by_protenix
+data_M0368_1I8T_sample_2_predicted_by_protenix
 #
-_entry.id   M0368_1I8T_UGM_reducedFAD_UDP_Galp
+_entry.id   M0368_1I8T
 #
 loop_
 _chem_comp.id 

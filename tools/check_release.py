@@ -26,7 +26,12 @@ def main():
             continue
         if any(part in {'results','validation','data_private','.venv','.local','__pycache__'} for part in path.relative_to(root).parts):
             problems.append(relative + ': private/generated directory')
-        if path.suffix.lower() in {'.cif','.pdb','.gz','.pdf','.xlsx','.zip','.pyc','.pem','.key'}:
+        is_baseline_cif = (
+            path.suffix.lower() == '.cif'
+            and len(path.relative_to(root).parts) >= 3
+            and path.relative_to(root).parts[:2] == ('benchmark', 'predictions')
+        )
+        if path.suffix.lower() in {'.cif','.pdb','.gz','.pdf','.xlsx','.zip','.pyc','.pem','.key'} and not is_baseline_cif:
             problems.append(relative + ': excluded artifact type')
         try:
             content = path.read_text(encoding='utf-8')

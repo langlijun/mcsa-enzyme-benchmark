@@ -1,6 +1,6 @@
-data_M0054_1QFE_3_dehydroquinate_dehydratase_type_I_sample_4_predicted_by_protenix
+data_M0054_1QFE_sample_4_predicted_by_protenix
 #
-_entry.id   M0054_1QFE_3_dehydroquinate_dehydratase_type_I
+_entry.id   M0054_1QFE
 #
 loop_
 _chem_comp.id 

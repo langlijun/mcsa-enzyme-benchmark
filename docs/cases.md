@@ -1,8 +1,8 @@
-# Reviewed case catalog
+# Task catalog
 
-These are 20 case-specific tasks, not 20 universal family-wide cutoffs. The linked JSON is authoritative for target state, atom roles, numerical bounds, literature support, author-defined tolerances and exclusions.
+Each task links to its molecular definition, geometric criteria, evidence and evaluation code.
 
-Protein copy count does not by itself specify ligand occupancy. Read the input contract; for example, a one-pair task in a multimer is not a requirement that all potential sites are occupied.
+The input definition specifies both the protein assembly and the number of ligand copies.
 
 | Case | M-CSA | Net-reaction family | Protein copies | Definition | Evaluator |
 | --- | --- | --- | ---: | --- | --- |
@@ -27,8 +27,6 @@ Protein copy count does not by itself specify ligand occupancy. Read the input c
 | 1IM5 | [M0716](https://www.ebi.ac.uk/thornton-srv/m-csa/entry/716/) | `HY_ACYL` | 1 | [JSON](../src/mcsa_benchmark/data/1IM5.json) | [source](../src/mcsa_benchmark/mechanisms/nicotinamidase.py) |
 | 2GSA | [M0195](https://www.ebi.ac.uk/thornton-srv/m-csa/entry/195/) | `IS_OTHER` | 2 | [JSON](../src/mcsa_benchmark/data/2GSA.json) | [source](../src/mcsa_benchmark/mechanisms/pmp_carbonyl.py) |
 
-## Frozen configuration
+## File integrity
 
-`criteria_lock.json` records the reviewed configuration hashes. The test suite verifies each primary configuration and the shared general policy against those hashes. Changing scientific content requires an explicitly documented criterion revision, not a silent lock update.
-
-The legacy private primary-manifest hash is provenance, not a promise that the coordinate archive is distributed in this repository. See [data policy](data_policy.md).
+The [criteria manifest](../src/mcsa_benchmark/data/criteria_lock.json) records SHA-256 digests for the 20 case definitions, the shared policy and the [prediction manifest](../benchmark/prediction_manifest400.json). See the [data policy](data_policy.md) for terms of use.

@@ -1,6 +1,6 @@
-data_M0036_1QQ5_L2_haloacid_dehalogenase_SN2_sample_1_predicted_by_protenix
+data_M0036_1QQ5_sample_1_predicted_by_protenix
 #
-_entry.id   M0036_1QQ5_L2_haloacid_dehalogenase_SN2
+_entry.id   M0036_1QQ5
 #
 loop_
 _chem_comp.id 

@@ -12,7 +12,7 @@ Separate engineering changes from scientific changes.
    Compare full mechanism/general results, not only aggregate counts.
 4. Missing structures, ambiguous mapping and technical errors must not disappear
    from denominators. Do not silently convert them into ordinary geometric FAIL.
-5. Do not commit coordinates, private results, PDFs, credentials or local paths.
+5. Do not commit experimental PDB coordinates, unrelated coordinates, private results, PDFs, credentials or local paths.
    Review the staged files even when `.gitignore` is present.
 
 Tests use the standard library `unittest`. The complete structure suite requires

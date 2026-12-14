@@ -62,7 +62,7 @@
   "mechanism_type": "nicotinamidase",
   "mechanism_criteria": {
     "criteria_id": "M0716_1IM5_STEP1_BASE_AXIS_ZN_V1_20261021",
-    "status": "USER_ACCEPTED_LITERATURE_INFORMED_AUTHOR_OPERATIONAL_RULE",
+    "status": "CASE_SPECIFIC_OPERATIONAL_CRITERION",
     "retrospective": true,
     "target": {
       "mechanism_proposal": 1,
@@ -95,8 +95,8 @@
     "logic": "Seven independent checks must pass within the one declared protein site, one substrate and same Zn. Asp10/Asp52 carboxylate oxygen names may be exchanged; retain both distances and select the nearest oxygen of the specified residue. Never replace His54/His71 with another residue.",
     "threshold_basis": {
       "base_contact_A": "1IM5 Cys133 SG to Asp10 OD2 is 3.217/3.464 A in alternate conformers. 4.0 A is an author upper tolerance, not a proton-transfer rate boundary.",
-      "reaction_distance_A": "Legacy sulfur-attack operational window. No same-enzyme reactant-state quantitative validation is claimed.",
-      "attack_angle_deg": "Carbonyl nucleophilic trajectory is literature supported; 90-120 degrees is the legacy author operational window, not a validated activity boundary for 1IM5. Near-boundary failures must retain continuous angle.",
+      "reaction_distance_A": "Author-defined sulfur-attack operational window. No same-enzyme reactant-state quantitative validation is claimed.",
+      "attack_angle_deg": "Carbonyl nucleophilic trajectory is literature supported; 90-120 degrees is the author-defined window, not a validated activity boundary for 1IM5. Near-boundary failures must retain continuous angle.",
       "Zn_contact_A": "1IM5 protein donor distances 1.966/2.096/2.176 A; homolog mutant 3O94 substrate-ring N distances 2.257-2.314 A. Existing strict-quality Zn-N 106 contacts from 42 pairs and Zn-O 140 contacts from 41 pairs support the scale, not a universal window. 1.8-2.6 A is an author tolerance (105/106 N and 129/140 O contacts covered)."
     },
     "references": {
@@ -139,7 +139,6 @@
       "Energetic competence"
     ],
     "stage_separation": "Mechanism and general are independently callable. General failure never gates mechanism. Optional joint is intersection only.",
-    "historical_comparison": "Historical mechanism used only S-C distance and S-C-O angle. Added Asp10 and four Zn contacts are new required checks; differences are not automatically implementation regressions.",
     "implementation_date": "2026-10-21T08:38:09.215101+00:00"
   },
   "general_policy_id": "GENERAL_GEOMETRY_V1",
@@ -177,8 +176,6 @@
     "mechanism_does_not_gate_general": true
   },
   "unified_source": {
-    "source_version": "0.3.0",
-    "source_case_sha256": "bbeb12d3fa89071c8d8eeac29ebf53c2e8b780674db0c13071cc80c82370254e",
     "source_criteria_id": "M0716_1IM5_STEP1_BASE_AXIS_ZN_V1_20261021",
     "official_variant": "declared_primary"
   }

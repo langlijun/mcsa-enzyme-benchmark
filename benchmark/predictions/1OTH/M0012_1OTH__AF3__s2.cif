@@ -4,9 +4,9 @@
 # out at https://github.com/google-deepmind/alphafold3. You may only use these if
 # received directly from Google. Use is subject to terms of use available at
 # https://github.com/google-deepmind/alphafold3/blob/main/WEIGHTS_TERMS_OF_USE.md.
-data_m0012_1oth_ornithine_carbamoyltransferase
+data_m0012_1oth
 #
-_entry.id m0012_1oth_ornithine_carbamoyltransferase
+_entry.id m0012_1oth
 #
 loop_
 _atom_type.symbol

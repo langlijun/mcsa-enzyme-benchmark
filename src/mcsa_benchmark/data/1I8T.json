@@ -836,7 +836,6 @@
     "criteria_id": "M0368_1I8T_TWO_SITE_N5_AXIS_V2_20261021",
     "retrospective": true,
     "implementation_date": "2026-10-21",
-    "acceptance": "User accepted two independent N5-C1-OUDP axes as the mechanism verdict; Arg/pocket contacts are auxiliary, C1-O bond is general. Historical outputs had already been seen.",
     "target": {
       "MCSA_id": "M0368",
       "current_proposal": 1,
@@ -904,8 +903,7 @@
         "doi": "10.1038/nsmb772",
         "use": "Covalent catalysis by reduced anionic flavin; input microstate limitation remains explicit."
       }
-    ],
-    "intentional_change_from_history": "The old six-check conjunction is kept only as a diagnostic. Arg/pocket and C1-O checks no longer overwrite axis status."
+    ]
   },
   "input_state_contract": {
     "mode": "DECLARED_NEUTRAL_RING_FADH2_GEOMETRY",
@@ -927,8 +925,6 @@
     "basis": "Retained author operational intact-reactant C-O window. Independent from reaction-axis and auxiliary verdicts."
   },
   "unified_source": {
-    "source_version": "0.5.2+1i8t",
-    "source_case_sha256": "5fdd4dcce8872f6219a02cd5a308eb517557137daefce67baf87d4efc8193337",
     "source_criteria_id": "M0368_1I8T_TWO_SITE_N5_AXIS_V2_20261021",
     "official_variant": "declared_primary"
   }

@@ -925,7 +925,6 @@
   "mechanism_criteria": {
     "criteria_id": "1KQP_ADENYLATION_TWO_MG_V1_20261021",
     "retrospective": true,
-    "user_accepted": true,
     "selected_event": "Current M-CSA proposal 1 step 1: NaAD carboxylate O attacks ATP alpha P; not the subsequent ammonia attack",
     "cutoffs": {
       "reaction_distance_A": {

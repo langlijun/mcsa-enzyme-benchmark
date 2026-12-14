@@ -1,6 +1,6 @@
-data_M0211_1IDT_oxygen_insensitive_NAD_P_H_nitroreductase_sample_4_predicted_by_protenix
+data_M0211_1IDT_sample_4_predicted_by_protenix
 #
-_entry.id   M0211_1IDT_oxygen_insensitive_NAD_P_H_nitroreductase
+_entry.id   M0211_1IDT
 #
 loop_
 _chem_comp.id 

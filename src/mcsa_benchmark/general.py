@@ -21,23 +21,80 @@ def atom_key(atom):
     return tuple(atom[k] for k in ('chain', 'residue_name', 'residue_number', 'insertion_code', 'atom_name'))
 
 
+def _rigid_transform(reference, target):
+    x, y = np.asarray(reference, dtype=float), np.asarray(target, dtype=float)
+    if x.shape != y.shape or not np.isfinite(x).all() or not np.isfinite(y).all():
+        return None
+    xc, yc = x.mean(axis=0), y.mean(axis=0)
+    u, _, vt = np.linalg.svd((x - xc).T @ (y - yc))
+    if np.linalg.det(u @ vt) < 0:
+        u[:, -1] *= -1
+    rotation = u @ vt
+    translation = yc - xc @ rotation
+    return rotation, translation
+
+
+def _same_site_role_pairs(context, case, policy):
+    reference = case.get('site_reference')
+    indices = case.get('reaction_atoms')
+    if not reference or not indices:
+        return [(a, b, None) for a in policy['first_roles'] for b in policy['second_roles']]
+    anchors = {}
+    for chain, residues in sorted(context['protein_chains'].items()):
+        ca = []
+        for residue in residues:
+            atoms = [a for a in residue['atoms'] if a['atom_name'] == 'CA']
+            if len(atoms) != 1:
+                return []
+            ca.append(atoms[0]['xyz'])
+        fit = _rigid_transform(reference['positive_occupancy_CA_coordinates'], ca)
+        if fit is None:
+            return []
+        rotation, translation = fit
+        anchors[chain] = {
+            kind: np.asarray(reference[key]) @ rotation + translation
+            for kind, key in [('PMP', 'PMP_ring_centroid'), ('GSA', 'PMP_N4A')]
+        }
+    margin_min = case.get('site_assignment_margin_A', 0.0)
+    assigned = {}
+    for role in policy['first_roles'] + policy['second_roles']:
+        atoms = context['ligands'][role]
+        kind = case['ligands'][role]['copy_group']
+        ii = indices['PMP_ring_indices'] if kind == 'PMP' else indices['GSA_assignment_indices']
+        point = np.mean([atoms[i]['xyz'] for i in ii], axis=0)
+        costs = sorted((float(np.linalg.norm(point - v[kind])), chain) for chain, v in anchors.items())
+        if len(costs) >= 2 and costs[1][0] - costs[0][0] < margin_min:
+            continue
+        assigned[role] = costs[0][1]
+    pairs = []
+    for first in policy['first_roles']:
+        for second in policy['second_roles']:
+            if first in assigned and assigned.get(first) == assigned.get(second):
+                pairs.append((first, second, assigned[first]))
+    return pairs
+
+
 def reaction_center_exemptions(context, case):
     policy = case.get('reaction_pair_policy')
     if not policy:
         return {}
     result = {}
-    for first in policy['first_roles']:
-        for second in policy['second_roles']:
-            i, j = policy['first_index'], policy['second_index']
-            a, b = context['ligands'][first], context['ligands'][second]
-            result[frozenset([atom_key(a[i]), atom_key(b[j])])] = 'FORMING_PAIR'
-            if policy['include_prospective_1_3']:
-                ma = Chem.MolFromSmiles(case['ligands'][first]['smiles'])
-                mb = Chem.MolFromSmiles(case['ligands'][second]['smiles'])
-                for neighbor in ma.GetAtomWithIdx(i).GetNeighbors():
-                    result[frozenset([atom_key(a[neighbor.GetIdx()]), atom_key(b[j])])] = 'PROSPECTIVE_1_3_PAIR'
-                for neighbor in mb.GetAtomWithIdx(j).GetNeighbors():
-                    result[frozenset([atom_key(a[i]), atom_key(b[neighbor.GetIdx()])])] = 'PROSPECTIVE_1_3_PAIR'
+    role_pairs = (
+        _same_site_role_pairs(context, case, policy)
+        if policy.get('same_site_only')
+        else [(first, second, None) for first in policy['first_roles'] for second in policy['second_roles']]
+    )
+    for first, second, site in role_pairs:
+        i, j = policy['first_index'], policy['second_index']
+        a, b = context['ligands'][first], context['ligands'][second]
+        result[frozenset([atom_key(a[i]), atom_key(b[j])])] = ('FORMING_PAIR', site)
+        if policy.get('include_prospective_1_3'):
+            ma = Chem.MolFromSmiles(case['ligands'][first]['smiles'])
+            mb = Chem.MolFromSmiles(case['ligands'][second]['smiles'])
+            for neighbor in ma.GetAtomWithIdx(i).GetNeighbors():
+                result[frozenset([atom_key(a[neighbor.GetIdx()]), atom_key(b[j])])] = ('PROSPECTIVE_1_3_PAIR', site)
+            for neighbor in mb.GetAtomWithIdx(j).GetNeighbors():
+                result[frozenset([atom_key(a[i]), atom_key(b[neighbor.GetIdx()])])] = ('PROSPECTIVE_1_3_PAIR', site)
     return result
 
 
@@ -191,15 +248,23 @@ def evaluate_general(context, case, path):
     pairs = []
     for role, atoms in ligands.items():
         pairs.extend(short_pairs(atoms, protein, f"{role}_PROTEIN"))
+    policy = case.get('reaction_pair_policy') or {}
+    exempt_from_general = bool(policy.get('exempt_from_general_pass', False))
     for (role1, first), (role2, second) in combinations(ligands.items(), 2):
         interligand = k.intergroup_contact(first, second)
         pair_name = f"{role1}_{role2}"
         hits = short_pairs(first, second, pair_name)
         nonreactive = []
         for hit in hits:
-            relationship = exemptions.get(frozenset([atom_key(hit['first']), atom_key(hit['second'])]))
-            if relationship:
-                reactive_contacts.append({**hit, 'relationship':relationship, 'affects_general_pass':False})
+            match = exemptions.get(frozenset([atom_key(hit['first']), atom_key(hit['second'])]))
+            if match:
+                relationship, site = match
+                entry = {**hit, 'relationship': relationship, 'affects_general_pass': not exempt_from_general}
+                if site is not None:
+                    entry['site'] = site
+                reactive_contacts.append(entry)
+                if not exempt_from_general:
+                    nonreactive.append(hit)
             else:
                 nonreactive.append(hit)
         checks[f"{pair_name}.short_contact"] = "FAIL" if nonreactive else "PASS"

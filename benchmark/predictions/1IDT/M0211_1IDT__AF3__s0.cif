@@ -4,9 +4,9 @@
 # out at https://github.com/google-deepmind/alphafold3. You may only use these if
 # received directly from Google. Use is subject to terms of use available at
 # https://github.com/google-deepmind/alphafold3/blob/main/WEIGHTS_TERMS_OF_USE.md.
-data_m0211_1idt_oxygen_insensitive_nad_p_h_nitroreductase
+data_m0211_1idt
 #
-_entry.id m0211_1idt_oxygen_insensitive_nad_p_h_nitroreductase
+_entry.id m0211_1idt
 #
 loop_
 _atom_type.symbol

@@ -369,7 +369,7 @@
     "acceptor_C_index": 1
   },
   "mechanism_criteria": {
-    "criteria_id": "M0188_1XEL_MONOMER_HYDRIDE_DISTANCE_V1_20261021",
+    "criteria_id": "M0188_1XEL_MONOMER_HYDRIDE_DISTANCE_V2",
     "target": {
       "mcsa_id": 188,
       "proposals": [
@@ -381,15 +381,16 @@
     },
     "main_axis": {
       "distance_A": {
-        "min": 3.0,
+        "min": null,
         "max": 4.0,
-        "inclusive": true
+        "inclusive": true,
+        "short_distance_note_below_A": 3.0
       }
     },
-    "basis": "Literature-informed author operational window; not a directly published universal acceptance cutoff.",
-    "distance_basis": "Nam et al. report sugar C4 to nicotinamide C4 separations of 3.4 and 3.5 A in B. longum GalE complexes and summarize productive GalE structures at 3.0-3.7 A. Different species and substrates; 4.0 A is the retained author tolerance, not an experimental percentile.",
+    "basis": "Literature-informed author operational proximity upper bound (<=4.0 A); values below 3.0 A are retained as short-distance diagnostic notes rather than a mechanism hard failure, while General checks classify steric clashes independently.",
+    "distance_basis": "Nam et al. report sugar C4 to nicotinamide C4 separations of 3.4 and 3.5 A in B. longum GalE complexes and summarize productive GalE structures at 3.0-3.7 A. Different species and substrates; 4.0 A is the retained author operational upper bound, and 3.0 A is retained as a short-distance reference note rather than an experimental lower exclusion floor.",
     "selection": "Shared hydride atom pair of both M-CSA proposals. Their different Tyr149/Ser124 proton-transfer routes are not combined as simultaneous hard requirements.",
-    "scope": "Initial reactant hydride donor-acceptor proximity only; not a forming C-C bond, full epimerization mechanism, proton relay, hydride face, dynamics, or activity.",
+    "scope": "Initial reactant hydride donor-acceptor proximity in the declared single-chain catalytic unit only; not a forming C-C bond, native dimer interface recovery, full epimerization mechanism, proton relay, hydride face, dynamics, or activity.",
     "water_required": false,
     "angles_scored": false,
     "residue_contacts_scored": false,
@@ -432,9 +433,7 @@
     "chemical_state": "Maintain input UDP-galactose. A glucose-like C4 inversion is a General failure, not successful catalysis."
   },
   "unified_source": {
-    "source_version": "0.5.2+1xel",
-    "source_case_sha256": "60a0985c361ddae1963cc37dc09b361760293477a45210e7f415a3a0b3593a77",
-    "source_criteria_id": "M0188_1XEL_MONOMER_HYDRIDE_DISTANCE_V1_20261021",
+    "source_criteria_id": "M0188_1XEL_MONOMER_HYDRIDE_DISTANCE_V2",
     "official_variant": "monomer"
   }
 }

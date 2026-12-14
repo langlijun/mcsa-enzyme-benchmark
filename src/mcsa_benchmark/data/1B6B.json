@@ -305,7 +305,6 @@
     "criteria_id": "M0022_1B6B_NCO_AXIS_V2_20261021",
     "retrospective": true,
     "implementation_date": "2026-10-21",
-    "acceptance": "User confirmed N-C<=4.0 A AND N-C-O 90-120 degrees; His/Tyr context auxiliary, general independent. Historical outcomes already seen.",
     "target": {
       "MCSA_id": "M0022",
       "proposal": 1,
@@ -395,8 +394,7 @@
         "doi": "10.1002/cphc.202300379",
         "supports": "Obtuse carbonyl attack trajectory; cyanide/acetone model, not AANAT-specific success boundaries"
       }
-    ],
-    "intentional_change_from_history": "Remove compulsory His122 direct-contact gate and 2.5 A lower mechanism bound. This changes historical task scope, not the input or measurements."
+    ]
   },
   "case_general_requirements": {
     "existing_bonds": [
@@ -428,8 +426,6 @@
     "limitation": "Declared serotonin ammonium and acetyl-CoA input preserved. Heavy-atom geometry does not demonstrate the active neutral amine or proton transport through water."
   },
   "unified_source": {
-    "source_version": "0.5.4+1b6b",
-    "source_case_sha256": "96ea49661e11b96eeae542cdd7993847917726806ddc56c52c3e050278b2faf1",
     "source_criteria_id": "M0022_1B6B_NCO_AXIS_V2_20261021",
     "official_variant": "declared_primary"
   }

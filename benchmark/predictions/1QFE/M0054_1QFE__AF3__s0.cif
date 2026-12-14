@@ -4,9 +4,9 @@
 # out at https://github.com/google-deepmind/alphafold3. You may only use these if
 # received directly from Google. Use is subject to terms of use available at
 # https://github.com/google-deepmind/alphafold3/blob/main/WEIGHTS_TERMS_OF_USE.md.
-data_m0054_1qfe_3_dehydroquinate_dehydratase_type_i
+data_m0054_1qfe
 #
-_entry.id m0054_1qfe_3_dehydroquinate_dehydratase_type_i
+_entry.id m0054_1qfe
 #
 loop_
 _atom_type.symbol

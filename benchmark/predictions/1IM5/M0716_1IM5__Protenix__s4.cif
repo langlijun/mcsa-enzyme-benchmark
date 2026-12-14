@@ -1,6 +1,6 @@
-data_M0716_1IM5_NICOTINAMIDASE_ZN_sample_4_predicted_by_protenix
+data_M0716_1IM5_sample_4_predicted_by_protenix
 #
-_entry.id   M0716_1IM5_NICOTINAMIDASE_ZN
+_entry.id   M0716_1IM5
 #
 loop_
 _chem_comp.id 

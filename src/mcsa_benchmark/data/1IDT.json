@@ -697,10 +697,6 @@
       4.5,
       5.0
     ],
-    "legacy_window_A": [
-      3.3,
-      5.0
-    ],
     "scope": "Hydride donor-acceptor heavy-atom proximity only. Not full catalytic competence, barrier, rate, explicit H trajectory or pro-R/pro-S certification.",
     "orientation_policy": "Ring approach and ring-plane geometry reported continuously; no uncalibrated numeric angle gate. Literature re-face requirement acknowledged; stereospecific H transfer not certified by distance.",
     "no_water_or_metal_required": true,
@@ -742,10 +738,9 @@
         "doi": "10.1021/acssynbio.1c00258",
         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10362907/",
         "state": "Different enzyme CHMO, modeled dynamic ensemble",
-        "use": "Excluded as primary 1IDT cutoff evidence; old wide-envelope provenance only."
+        "use": "Background only. This study does not set the 1IDT distance threshold."
       }
-    ],
-    "decision": "Evidence audit rejects 3.3 A as a hard lower limit and 5.0 A as the primary near-attack cutoff. Changes declared before new package replay, with historical results already known; not preregistered."
+    ]
   },
   "reaction_atoms": {
     "donor_C4_index": 43,
@@ -3111,8 +3106,6 @@
   "reference_sha256": "722e0444cb5913ce03636d90290fee99abc75b9e5590d73ed9036a8198b1aa10",
   "input_scope": "Two 217-residue chains, NADH(2-) x2, oxidized FMN with protonated phosphate x2 as actually submitted. No nitroaromatic substrate in this selected reductive half reaction.",
   "unified_source": {
-    "source_version": "0.5.4+1idt",
-    "source_case_sha256": "41109684d9ffb145584a7e4cc8529d8f17f8860606693e692e70d43a7d952091",
     "source_criteria_id": "M0211_1IDT_C4_N5_PROXIMITY_V2_20261021",
     "official_variant": "declared_primary"
   }

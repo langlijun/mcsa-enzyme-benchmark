@@ -296,5 +296,5 @@
     "limitation": "Declared serotonin ammonium and acetyl-CoA input preserved. Heavy-atom geometry does not demonstrate the active neutral amine or proton transport through water."
   },
   "scope": "Model-neutral task input; not a model-native inference file. Chemical roles and formal charges remain encoded in the frozen definition.",
-  "frozen_definition_sha256": "91863da9682bd3f76235b4d974aaf30b96ad50d11021637c1b7caf81881c8d86"
+  "frozen_definition_sha256": "2d23d27d8cb43330ec7407269100eca049e86b6dde629420e9734cada3c2fccb"
 }

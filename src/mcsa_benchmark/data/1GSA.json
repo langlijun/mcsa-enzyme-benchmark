@@ -524,8 +524,7 @@
       "entry": 199,
       "proposal": 1,
       "web_step": 1,
-      "legacy_step_label": 2,
-      "correction": "Web alpha-phosphate text conflicts with ADP release and gamma-phosphoryl transfer literature. Evaluate terminal Pgamma. Legacy step label is not used as the executable event."
+      "correction": "The assay uses terminal gamma-phosphoryl transfer, consistent with ADP release and the cited literature. The M-CSA web text refers to the alpha phosphate."
     },
     "target_state": "UNLINKED_ATP_GAMMA_GLU_CYS_GLYCINE_REACTANTS_TWO_DECLARED_SITES",
     "assembly_scope": "Two complete declared sites in a homodimer condition. PISA A2 is listed alongside author-assigned A4; this is not a claim that tetrameric assembly is dispensable.",
@@ -571,7 +570,6 @@
       "basis": "Each metal must contact a nonbridging phosphate oxygen of the same ATP. This is a minimal operational metal-nucleotide coupling test, not a calibrated complete reactant topology. Exact ADP-state alpha/beta patterns are diagnostic only; SO4 is not an exact ATP gamma atom reference.",
       "maximum_Mg_O_A": 2.8
     },
-    "revision_note": "Unified0.7.0 removes the general metal-distance lower gate by user request. Mechanism geometry and cutoffs are unchanged.",
     "aggregate": "Both declared sites satisfy reaction axis, two-Mg organization and same-ATP proximity; general is reported independently.",
     "site_assignment": {
       "ligand_margin_A": 1.0,
@@ -625,12 +623,7 @@
         "supports": "Another phosphatase structure: O-P 2.6 A / 170 degrees; cross-system direction anchor only."
       }
     ],
-    "stage_ownership": "Required metal organization remains mechanism. Metal lower-distance diagnostics cannot fail general or joint by themselves.",
-    "source_stage_ownership_before_unification": {
-      "revision_note": "V3 follows the explicit user request to classify metal-O overcompression in general only. The 1.7 A lower bound is unchanged. Mechanism is now organization/contact assessment, not two-sided reference-distance recovery. Old v0.6.0 release preserved.",
-      "stage_ownership": "Mechanism: required site/partners and proximity upper limits. General: metal-O compression below 1.7 A. Signed reference deviations and legacy symmetric recovery remain diagnostics; compression is not a second mechanism veto.",
-      "general_metal_policy_id": "M0199_MG_O_SHORT_CONTACT_GENERAL_V1"
-    }
+    "stage_ownership": "Required metal organization remains mechanism. Metal lower-distance diagnostics cannot fail general or joint by themselves."
   },
   "site_reference": {
     "source": "1GSA A, ADP/GSH/SO4 analog-state reference; not reactant pose ground truth",
@@ -3274,13 +3267,11 @@
     "minimum_distance_A": 1.7,
     "failure_tag": "F05_METAL_COORDINATION_TOO_SHORT",
     "scope": "All observed non-water protein and small-molecule oxygen atoms versus all declared Mg atoms. Dedicated coordination lower bound, not a sum-of-vdW-radii clash test.",
-    "basis": "Existing author operational 1.7 A bound transferred to general unchanged; not experimentally calibrated.",
+    "basis": "The author-defined 1.7 Å threshold reports short contacts for inspection only. It has no effect on general or joint status.",
     "affects_general_pass": false,
     "mode": "diagnostic_only"
   },
   "unified_source": {
-    "source_version": "0.6.1",
-    "source_case_sha256": "6067222103851cb824f367a9b50f6bb8a29d443745c92e22977d2f30441907f6",
     "source_criteria_id": "M0199_1GSA_DIMER_ORGANIZATION_V3_20261021",
     "official_variant": "dimer_two_sets_4Mg"
   }

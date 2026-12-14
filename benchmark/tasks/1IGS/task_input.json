@@ -113,5 +113,5 @@
     }
   },
   "scope": "Model-neutral task input; not a model-native inference file. Chemical roles and formal charges remain encoded in the frozen definition.",
-  "frozen_definition_sha256": "fa6e5a8a0e152d2feea147c07f0ce78e48e1b525bf6c70ba89fc6c88eed740f4"
+  "frozen_definition_sha256": "7ba7bab4b05376cbe56d84f04691cfc9848aca450b47d9bf2837bd9801704c45"
 }

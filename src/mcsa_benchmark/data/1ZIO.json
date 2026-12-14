@@ -276,7 +276,7 @@
     "case_number": 1,
     "date": "2026-10-20",
     "status": "FIXED_CASE_SPECIFIC_OPERATIONAL_STANDARD",
-    "development_policy": "Retrospective revision after inspection of existing predictions. Not preregistered. Applies to this case only; the main201 ledger is not overwritten.",
+    "development_policy": "The task criteria were developed retrospectively after inspecting predictions. They apply to this case only.",
     "target": {
       "enzyme": "adenylate kinase",
       "species": "Geobacillus stearothermophilus",
@@ -504,8 +504,6 @@
   "mechanism_type": "adenylate",
   "general_policy_id": "GENERAL_GEOMETRY_V1",
   "unified_source": {
-    "source_version": "0.5.0",
-    "source_case_sha256": "f6a4601aa49d593aba63032d3ca2141697ad4d4e0c8bd869ba86a98f7a197add",
     "source_criteria_id": "M0290_1ZIO_REACTANT_AXIS_MG_V1_20261020",
     "official_variant": "declared_primary"
   }

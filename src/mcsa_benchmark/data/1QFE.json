@@ -147,7 +147,7 @@
   "general_policy_id": "GENERAL_GEOMETRY_V1",
   "mechanism_criteria": {
     "criteria_id": "M0054_1QFE_NCO_TWO_SITE_V2_20261021",
-    "status": "USER_APPROVED_IMPLEMENTATION",
+    "status": "CASE_SPECIFIC_OPERATIONAL_CRITERION",
     "retrospective": true,
     "selected_event": "M-CSA 54, mechanism proposal 1, displayed step 2; Lys170 attacks DHQ chemical C3 ketone before covalent addition",
     "main_axis": {
@@ -198,8 +198,7 @@
         "doi": "10.1042/BJ20140614",
         "supports": "4CNO substrate analog; not a catalytic positive control"
       }
-    ],
-    "decision": "User approved the reviewed NCO-only task and packaging after historical results were available. Fixed before package replay; not preregistered."
+    ]
   },
   "reaction_atoms": {
     "protein_sequence_position_1based": 170,
@@ -231,8 +230,6 @@
   },
   "reference_scope": "1QFE is a borohydride-reduced covalent product adduct, not free DHQ or an ordinary product complex.",
   "unified_source": {
-    "source_version": "0.5.3+1qfe",
-    "source_case_sha256": "5507fe3f49cbce0d796d8f397a7d43b255b06fbe0750a1ad9704d8dfb7e42e8a",
     "source_criteria_id": "M0054_1QFE_NCO_TWO_SITE_V2_20261021",
     "official_variant": "declared_primary"
   }

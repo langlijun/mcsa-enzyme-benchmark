@@ -521,5 +521,5 @@
     "limitation": "Geometry of the declared input; activated microstate and proton transfer are not established. No additional waters or unrequested input changes."
   },
   "scope": "Model-neutral task input; not a model-native inference file. Chemical roles and formal charges remain encoded in the frozen definition.",
-  "frozen_definition_sha256": "199177658fda6317e83d36966c3f29cebd76a0b388ce1433d03d46d2573d77fc"
+  "frozen_definition_sha256": "4acca9efc0d6e8244b5f566809aec8d1e4e6914e27afbbee45193b78c2b91acc"
 }

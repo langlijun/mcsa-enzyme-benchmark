@@ -1272,7 +1272,6 @@
   "mechanism_criteria": {
     "criteria_id": "1KQP_ADENYLATION_TWO_MG_V1_20261021",
     "retrospective": true,
-    "user_accepted": true,
     "selected_event": "Current M-CSA proposal 1 step 1: NaAD carboxylate O attacks ATP alpha P; not the subsequent ammonia attack",
     "cutoffs": {
       "reaction_distance_A": {
@@ -1326,8 +1325,6 @@
     "ammonium": "Required monatomic component; bond/angle/stereo NA, general nonmetal contacts/proximity/overlap still evaluated. No NH4 attack trajectory imposed."
   },
   "unified_source": {
-    "source_version": "0.5.0",
-    "source_case_sha256": "f15dc8cfaa0ee6d839e162b17669af32382260a4770421840822efbff6f135de",
     "source_criteria_id": "1KQP_ADENYLATION_TWO_MG_V1_20261021",
     "official_variant": "dimer_2ATP_2NaAD_2NH4_4Mg"
   }

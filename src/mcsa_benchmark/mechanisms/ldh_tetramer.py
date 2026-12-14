@@ -93,6 +93,8 @@ def evaluate_mechanism(context, case):
     mapping, evidence = assign_sites(context, case)
     rules, roles = case['mechanism_criteria'], case['reaction_atoms']
     bounds = rules['hydride_distance']
+    min_a = bounds.get('min_A')
+    note_a = bounds.get('short_distance_note_below_A')
     sites = []
     for chain, slot in mapping.items():
         nad, lactate = context['ligands'][slot['NAD']], context['ligands'][slot['lactate']]
@@ -101,11 +103,12 @@ def evaluate_mechanism(context, case):
         if donor['element'] != 'C' or acceptor['element'] != 'C' or oxygen['element'] != 'O':
             raise InputProblem('REACTION_ATOM_ELEMENT_MISMATCH', 'Declared LDH reporter atoms must be C, C, O.')
         cc = distance(donor, acceptor)
-        hydride_pass = bounds['min_A']-EPS <= cc <= bounds['max_A']+EPS
+        hydride_pass = (min_a is None or cc >= min_a - EPS) and cc <= bounds['max_A'] + EPS
+        short_note = bool(note_a is not None and cc < note_a - EPS)
         tags = []
-        if cc < bounds['min_A']-EPS:
+        if min_a is not None and cc < min_a - EPS:
             tags.append('HYDRIDE_DISTANCE_TOO_SHORT')
-        if cc > bounds['max_A']+EPS:
+        if cc > bounds['max_A'] + EPS:
             tags.append('HYDRIDE_DISTANCE_TOO_LONG')
         residue = context['protein_chains'][chain][roles['His_sequence_position_1based']-1]
         his_atoms = [a for a in residue['atoms'] if a['atom_name'] == roles['His_atom_name']]
@@ -127,10 +130,14 @@ def evaluate_mechanism(context, case):
                       'His_contact_atoms': [atom_id(oxygen), atom_id(his) if his is not None else None],
                       'hydride_status': 'PASS' if hydride_pass else 'FAIL',
                       'His_contact_status': 'PASS' if his_pass else 'FAIL',
+                      'short_hydride_distance_note': short_note,
                       'status': 'PASS' if hydride_pass and his_pass else 'FAIL', 'failure_tags': tags})
     counts = {'hydride_sites_passed': sum(s['hydride_status'] == 'PASS' for s in sites),
               'His_contact_sites_passed': sum(s['His_contact_status'] == 'PASS' for s in sites),
               'both_sites_passed': sum(s['status'] == 'PASS' for s in sites)}
+    short_sites = [s['protein_chain'] for s in sites if s['short_hydride_distance_note']]
+    diagnostics = ([{'tag': 'HYDRIDE_SHORT_DISTANCE_NOTE', 'affects_pass': False,
+                     'threshold_A': note_a, 'sites': short_sites}] if short_sites else [])
     all_pass = counts['both_sites_passed'] == 4
     tags = sorted({t for s in sites for t in s['failure_tags']})
     if not all_pass:
@@ -139,7 +146,9 @@ def evaluate_mechanism(context, case):
             'sites': sites, 'site_counts': counts, 'sites_required': 4, 'assignment': evidence,
             'hydride_status': 'PASS' if counts['hydride_sites_passed'] == 4 else 'FAIL',
             'His_contact_status': 'PASS' if counts['His_contact_sites_passed'] == 4 else 'FAIL',
-            'cutoffs': {'hydride_distance_A': [bounds['min_A'], bounds['max_A']],
+            'short_hydride_distance_sites': len(short_sites), 'diagnostics': diagnostics,
+            'cutoffs': {'hydride_distance_A': [min_a, bounds['max_A']],
+                        'hydride_short_distance_note_below_A': note_a,
                         'His_contact_max_A': rules['catalytic_base_contact']['max_A']},
             'general_checks_included': False, 'angles_scored': False, 'water_required': False,
             'lower_bound_interpretation': rules['lower_bound_interpretation'], 'scope': rules['scope']}

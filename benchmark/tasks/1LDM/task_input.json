@@ -928,5 +928,5 @@
   },
   "input_variant": "tetramer_four_pairs",
   "scope": "Model-neutral task input; not a model-native inference file. Chemical roles and formal charges remain encoded in the frozen definition.",
-  "frozen_definition_sha256": "cd3d93e09c6f2de595fc8ef2f3e58eb3b9389d63496aeaf933c8bc996feea2a9"
+  "frozen_definition_sha256": "e7d849166c6b8b7dafc1429329e017931db99733883fba2abbfd186f4e2415d3"
 }

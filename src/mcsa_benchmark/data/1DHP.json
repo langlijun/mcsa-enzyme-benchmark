@@ -247,8 +247,6 @@
     "water_required": false
   },
   "unified_source": {
-    "source_version": "0.4.1+1dhp",
-    "source_case_sha256": "e9d737ba8a9d9474ba99909048f882b46c91aedd6571ca650fc9f064f1627bca",
     "source_criteria_id": "M0267_1DHP_LYS_PYR_FOUR_SITE_V1_20261021",
     "official_variant": "declared_primary"
   }

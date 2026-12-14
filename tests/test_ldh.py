@@ -35,7 +35,8 @@ class LDHDefinitionTests(unittest.TestCase):
 
     def test_accepted_cutoffs_and_scope(self):
         c = load_case('1LDM')['mechanism_criteria']
-        self.assertEqual((c['hydride_distance']['min_A'], c['hydride_distance']['max_A']), (3., 4.))
+        self.assertEqual((c['hydride_distance']['min_A'], c['hydride_distance']['max_A']), (None, 4.))
+        self.assertEqual(c['hydride_distance']['short_distance_note_below_A'], 3.)
         self.assertEqual(c['catalytic_base_contact']['max_A'], 3.5)
         self.assertIsNone(c['catalytic_base_contact']['min_A'])
         self.assertFalse(c['angles_or_hydride_faces_scored'])
@@ -95,8 +96,14 @@ class LDHTests(unittest.TestCase):
 
     def test_cutoff_boundaries(self):
         for cc, no in [(3.,3.5),(4.,3.5),(3.5,2.7)]:
-            self.assertEqual(evaluate_mechanism(self.synthetic(cc,no),self.case)['status'],'PASS')
-        for cc, no, tag in [(2.999,3.,'HYDRIDE_DISTANCE_TOO_SHORT'),(4.001,3.,'HYDRIDE_DISTANCE_TOO_LONG'),(3.5,3.501,'HIS193_CONTACT_TOO_LONG')]:
+            r = evaluate_mechanism(self.synthetic(cc,no),self.case)
+            self.assertEqual(r['status'],'PASS')
+            self.assertEqual(r['short_hydride_distance_sites'], 0)
+        short = evaluate_mechanism(self.synthetic(2.999,3.),self.case)
+        self.assertEqual(short['status'],'PASS')
+        self.assertEqual(short['short_hydride_distance_sites'], 4)
+        self.assertTrue(all(s['short_hydride_distance_note'] for s in short['sites']))
+        for cc, no, tag in [(4.001,3.,'HYDRIDE_DISTANCE_TOO_LONG'),(3.5,3.501,'HIS193_CONTACT_TOO_LONG')]:
             r = evaluate_mechanism(self.synthetic(cc,no),self.case)
             self.assertEqual(r['status'],'FAIL')
             self.assertIn(tag,r['failure_tags'])
@@ -198,7 +205,9 @@ class LDHTests(unittest.TestCase):
         self.assertIn('F05_NONCOVALENT_SHORT_CONTACT',r['general']['failure_tags'])
 
     def test_bond_failure_has_atomic_evidence(self):
-        p=Path(FIXTURE).with_name('M0584_1LDM__assembly_complete__Protenix__s0.cif')
+        p=Path(FIXTURE).with_name('M0584_1LDM__Protenix__s0.cif')
+        if not p.is_file():
+            p=Path(FIXTURE).with_name('M0584_1LDM__assembly_complete__Protenix__s0.cif')
         r=evaluate(p,'1LDM','general')
         bad=[b for c in r['general']['components'].values() for b in c['ldh_bond_length_outliers']]
         self.assertEqual(len(bad),1)
